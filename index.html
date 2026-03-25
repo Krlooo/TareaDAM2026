@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD4 - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cabecera-pagina {
+            padding: 40px 20px;
+        }
+        .cabecera-pagina h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .lista-temas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .tema {
+            background: white;
+            border: 1px solid #ddd;
+            border-top: 3px solid #1a5276;
+            padding: 16px;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 3px;
+            display: block;
+        }
+        .tema:hover {
+            border-top-color: #f39c12;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .tema .num {
+            font-size: 0.75rem;
+            color: #999;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .tema h2 {
+            font-size: 0.95rem;
+            color: #1a5276;
+            margin-bottom: 6px;
+        }
+        .tema p {
+            font-size: 0.82rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        .intro {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: #444;
+            line-height: 1.5;
+        }
+        .intro h2 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #1a5276;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>JavaScript - El Motor de la Web</h1>
+    <p>Apuntes y ejemplos de la Unidad 4. Haz clic en un tema para ver el contenido.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="intro">
+        <h2>Introduccion</h2>
+        <p>
+            JavaScript nacio en 1995, creado por Brendan Eich en solo 10 dias para el navegador Netscape.
+            Al principio solo servia para validar formularios, pero hoy es el lenguaje mas usado del mundo.
+            Es el unico lenguaje que entienden todos los navegadores de forma nativa y con Node.js
+            tambien se puede usar en el servidor.
+        </p>
+    </div>
+
+    <div class="lista-temas">
+
+        <a href="01-variables.html" class="tema">
+            <span class="num">Tema 01</span>
+            <h2>Variables y Tipos de Datos</h2>
+            <p>let, const, tipos de datos: String, Number, Boolean, Null, Undefined.</p>
+        </a>
+
+        <a href="02-condicionales.html" class="tema">
+            <span class="num">Tema 02</span>
+            <h2>Condicionales</h2>
+            <p>Estructuras if, else y else if para controlar el flujo del programa.</p>
+        </a>
+
+        <a href="03-bucles.html" class="tema">
+            <span class="num">Tema 03</span>
+            <h2>Bucles</h2>
+            <p>for y while para repetir codigo. Diferencias y cuando usar cada uno.</p>
+        </a>
+
+        <a href="04-arrays.html" class="tema">
+            <span class="num">Tema 04</span>
+            <h2>Arrays</h2>
+            <p>Listas de datos en JavaScript. Indices, longitud, push, pop y recorrido.</p>
+        </a>
+
+        <a href="05-operadores.html" class="tema">
+            <span class="num">Tema 05</span>
+            <h2>Operadores</h2>
+            <p>Aritmeticos, comparacion y logicos. La diferencia entre === y ==.</p>
+        </a>
+
+        <a href="06-librerias.html" class="tema">
+            <span class="num">Tema 06</span>
+            <h2>Librerias Nativas</h2>
+            <p>Objetos Math, String y Date con sus metodos mas utiles.</p>
+        </a>
+
+    </div>
+</div>
+
+<footer>
+    UD4 - JavaScript | DAM | IES Juan Bosco
+</footer>
+
+</body>
+</html>

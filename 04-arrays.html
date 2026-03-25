@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html" class="activo">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 04 - Arrays</h1>
+    <p>Los arrays son listas de datos. Permiten guardar varios valores en una sola variable.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Que es un Array</h2>
+        <p>
+            Un array es una lista ordenada de elementos. En vez de tener varias variables separadas
+            (<code>let fruta1 = "manzana"</code>, <code>let fruta2 = "pera"</code>...)
+            puedes guardarlo todo junto en un solo array.
+        </p>
+        <p>Los arrays en JavaScript son dinamicos (pueden crecer o encogerse) y pueden mezclar tipos de datos.</p>
+        <pre>
+// Crear un array con corchetes []
+let frutas = ["manzana", "pera", "naranja"];
+
+// Array vacio
+let vacio = [];
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>Acceder a los elementos - Indices</h2>
+        <p>
+            Cada elemento tiene un numero de posicion llamado indice.
+            Los indices empiezan en 0, no en 1. Esto es muy importante y es facil confundirse al principio.
+        </p>
+        <pre>
+let inventario = ["Espada", "Escudo", "Pocion"];
+//                   0         1         2
+
+alert(inventario[0]);  // "Espada"
+alert(inventario[1]);  // "Escudo"
+alert(inventario[2]);  // "Pocion"
+alert(inventario[3]);  // undefined (no existe)
+        </pre>
+        <div class="nota">
+            Para acceder al ultimo elemento sin saber cuantos hay:
+            <code>inventario[inventario.length - 1]</code>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Propiedad length y metodos basicos</h2>
+        <p><code>.length</code> devuelve el numero de elementos del array.</p>
+        <table>
+            <tr>
+                <th>Metodo / Propiedad</th>
+                <th>Que hace</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><code>.length</code></td>
+                <td>Numero de elementos</td>
+                <td><code>frutas.length</code> → 3</td>
+            </tr>
+            <tr>
+                <td><code>.push(valor)</code></td>
+                <td>Añade un elemento al final</td>
+                <td><code>frutas.push("kiwi")</code></td>
+            </tr>
+            <tr>
+                <td><code>.pop()</code></td>
+                <td>Elimina el ultimo elemento</td>
+                <td><code>frutas.pop()</code></td>
+            </tr>
+        </table>
+        <pre>
+let colores = ["rojo", "verde", "azul"];
+
+console.log(colores.length);  // 3
+
+colores.push("amarillo");      // añade al final
+console.log(colores.length);  // 4
+
+colores.pop();                 // elimina "amarillo"
+console.log(colores.length);  // 3
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>Recorrer un Array con for</h2>
+        <p>
+            La combinacion array + for es de las mas usadas en programacion.
+            Usamos <code>.length</code> para saber cuantas vueltas tiene que dar el bucle.
+        </p>
+        <pre>
+let inventario = ["Espada", "Escudo", "Pocion"];
+
+for (let i = 0; i < inventario.length; i++) {
+    console.log("Item " + i + ": " + inventario[i]);
+}
+
+// Item 0: Espada
+// Item 1: Escudo
+// Item 2: Pocion
+        </pre>
+
+        <div class="demo">
+            <p>Recorre un array de nombres:</p>
+            <button onclick="demoArray()">Probar</button>
+            <div class="resultado" id="res-array" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoArray() {
+        let alumnos = ["Carlos", "Laura", "Pedro", "Ana", "Marta"];
+        let texto = "Array con " + alumnos.length + " alumnos:\n";
+        for (let i = 0; i < alumnos.length; i++) {
+            texto += "  [" + i + "] -> " + alumnos[i] + "\n";
+        }
+        let res = document.getElementById("res-array");
+        res.textContent = texto;
+        res.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operadores - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html" class="activo">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 05 - Operadores</h1>
+    <p>Aritmeticos, de comparacion y logicos. Las herramientas matematicas del lenguaje.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Operadores Aritmeticos</h2>
+        <p>Realizan operaciones matematicas con numeros.</p>
+        <table>
+            <tr>
+                <th>Operador</th>
+                <th>Operacion</th>
+                <th>Ejemplo</th>
+                <th>Resultado</th>
+            </tr>
+            <tr><td><code>+</code></td><td>Suma</td><td><code>5 + 3</code></td><td>8</td></tr>
+            <tr><td><code>-</code></td><td>Resta</td><td><code>5 - 3</code></td><td>2</td></tr>
+            <tr><td><code>*</code></td><td>Multiplicacion</td><td><code>5 * 3</code></td><td>15</td></tr>
+            <tr><td><code>/</code></td><td>Division</td><td><code>10 / 4</code></td><td>2.5</td></tr>
+            <tr><td><code>%</code></td><td>Modulo (resto)</td><td><code>10 % 3</code></td><td>1</td></tr>
+            <tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 8</code></td><td>256</td></tr>
+        </table>
+        <div class="nota">
+            El operador modulo <code>%</code> devuelve el resto de una division entera.
+            Es muy util para saber si un numero es par: si <code>numero % 2 === 0</code> es par.
+        </div>
+        <pre>
+// Saber si un numero es par o impar
+let n = 7;
+if (n % 2 === 0) {
+    alert(n + " es PAR");
+} else {
+    alert(n + " es IMPAR");
+}
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>Operadores de Comparacion</h2>
+        <p>Comparan dos valores y devuelven <code>true</code> o <code>false</code>.</p>
+        <table>
+            <tr>
+                <th>Operador</th>
+                <th>Significado</th>
+                <th>Ejemplo</th>
+                <th>Resultado</th>
+            </tr>
+            <tr><td><code>===</code></td><td>Igual (valor y tipo)</td><td><code>5 === 5</code></td><td>true</td></tr>
+            <tr><td><code>==</code></td><td>Igual (solo valor)</td><td><code>"5" == 5</code></td><td>true (no recomendado)</td></tr>
+            <tr><td><code>!==</code></td><td>Diferente</td><td><code>5 !== 3</code></td><td>true</td></tr>
+            <tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>10 &gt; 5</code></td><td>true</td></tr>
+            <tr><td><code>&lt;</code></td><td>Menor que</td><td><code>3 &lt; 8</code></td><td>true</td></tr>
+            <tr><td><code>&gt;=</code></td><td>Mayor o igual</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
+        </table>
+        <div class="aviso">
+            Nunca uses <code>==</code>, usa siempre <code>===</code>. El doble igual hace conversion de tipos
+            automaticamente y puede dar resultados inesperados. Por ejemplo: <code>0 == false</code>
+            da <code>true</code>, lo cual es confuso.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Operadores Logicos (AND, OR, NOT)</h2>
+        <p>Combinan condiciones booleanas.</p>
+        <table>
+            <tr>
+                <th>Operador</th>
+                <th>Nombre</th>
+                <th>Devuelve true cuando...</th>
+            </tr>
+            <tr>
+                <td><code>&&</code></td>
+                <td>AND (y)</td>
+                <td>Las dos condiciones son verdaderas</td>
+            </tr>
+            <tr>
+                <td><code>||</code></td>
+                <td>OR (o)</td>
+                <td>Al menos una condicion es verdadera</td>
+            </tr>
+            <tr>
+                <td><code>!</code></td>
+                <td>NOT (no)</td>
+                <td>La condicion es falsa</td>
+            </tr>
+        </table>
+        <pre>
+// AND: comprobar rango (entre 10 y 20)
+let num = 15;
+if (num >= 10 && num <= 20) {
+    alert("Esta en el rango");
+}
+
+// OR: fin de semana
+let dia = 6;  // 6 = sabado, 0 = domingo
+if (dia === 0 || dia === 6) {
+    alert("Es fin de semana");
+}
+        </pre>
+
+        <div class="demo">
+            <p>Comprueba si un numero esta en un rango usando &&:</p>
+            <button onclick="demoLogico()">Probar</button>
+            <div class="resultado" id="res-logico"></div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Operadores de Asignacion Abreviados</h2>
+        <p>Son atajos para operaciones comunes sobre la misma variable:</p>
+        <pre>
+let x = 10;
+
+x += 5;   // equivale a x = x + 5  -> x = 15
+x -= 3;   // equivale a x = x - 3  -> x = 12
+x *= 2;   // equivale a x = x * 2  -> x = 24
+x++;      // equivale a x = x + 1  -> x = 25  (muy usado en bucles)
+x--;      // equivale a x = x - 1  -> x = 24
+        </pre>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoLogico() {
+        let num = Number(prompt("Introduce un numero:"));
+        let min = Number(prompt("Limite minimo:"));
+        let max = Number(prompt("Limite maximo:"));
+        let res = document.getElementById("res-logico");
+        if (isNaN(num) || isNaN(min) || isNaN(max)) {
+            res.textContent = "Introduce valores numericos.";
+        } else if (num >= min && num <= max) {
+            res.textContent = num + " esta dentro del rango [" + min + ", " + max + "]";
+        } else {
+            res.textContent = num + " esta fuera del rango [" + min + ", " + max + "]";
+        }
+        res.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

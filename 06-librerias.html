@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librerias Nativas - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html" class="activo">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 06 - Librerias Nativas</h1>
+    <p>JavaScript incluye objetos con herramientas ya instaladas: Math, String y Date.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>El objeto Math</h2>
+        <p>
+            <code>Math</code> es un objeto global con funciones matematicas.
+            No hace falta crearlo con <code>new</code>, se usa directamente.
+        </p>
+        <table>
+            <tr>
+                <th>Metodo</th>
+                <th>Que hace</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><code>Math.random()</code></td>
+                <td>Numero decimal aleatorio entre 0 y 1</td>
+                <td><code>Math.random()</code> → 0.742...</td>
+            </tr>
+            <tr>
+                <td><code>Math.floor(n)</code></td>
+                <td>Redondea hacia abajo al entero</td>
+                <td><code>Math.floor(4.9)</code> → 4</td>
+            </tr>
+            <tr>
+                <td><code>Math.round(n)</code></td>
+                <td>Redondea al entero mas cercano</td>
+                <td><code>Math.round(4.5)</code> → 5</td>
+            </tr>
+            <tr>
+                <td><code>Math.pow(b, e)</code></td>
+                <td>Potencia</td>
+                <td><code>Math.pow(2, 8)</code> → 256</td>
+            </tr>
+            <tr>
+                <td><code>Math.sqrt(n)</code></td>
+                <td>Raiz cuadrada</td>
+                <td><code>Math.sqrt(16)</code> → 4</td>
+            </tr>
+            <tr>
+                <td><code>Math.max(a, b)</code></td>
+                <td>El mayor de los valores</td>
+                <td><code>Math.max(3, 7)</code> → 7</td>
+            </tr>
+        </table>
+        <pre>
+// Numero aleatorio entre 1 y 6 (como un dado)
+let dado = Math.floor(Math.random() * 6) + 1;
+alert("Sacaste un " + dado);
+
+// Formula general: numero entre min y max
+// Math.floor(Math.random() * (max - min + 1)) + min
+        </pre>
+
+        <div class="demo">
+            <p>Lanza dos dados y suma su resultado:</p>
+            <button onclick="demoDados()">Lanzar dados</button>
+            <div class="resultado" id="res-math"></div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Metodos para String</h2>
+        <p>Los textos tienen metodos propios que puedes llamar con el punto.</p>
+        <table>
+            <tr>
+                <th>Metodo</th>
+                <th>Que hace</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><code>.toUpperCase()</code></td>
+                <td>Todo a mayusculas</td>
+                <td><code>"hola".toUpperCase()</code> → "HOLA"</td>
+            </tr>
+            <tr>
+                <td><code>.toLowerCase()</code></td>
+                <td>Todo a minusculas</td>
+                <td><code>"HOLA".toLowerCase()</code> → "hola"</td>
+            </tr>
+            <tr>
+                <td><code>.length</code></td>
+                <td>Numero de caracteres</td>
+                <td><code>"hola".length</code> → 4</td>
+            </tr>
+            <tr>
+                <td><code>.includes(texto)</code></td>
+                <td>¿Contiene ese texto? true/false</td>
+                <td><code>"JavaScript".includes("Java")</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>.indexOf(texto)</code></td>
+                <td>Posicion donde aparece (-1 si no esta)</td>
+                <td><code>"hola".indexOf("la")</code> → 2</td>
+            </tr>
+            <tr>
+                <td><code>.trim()</code></td>
+                <td>Elimina espacios al inicio y al final</td>
+                <td><code>"  hola  ".trim()</code> → "hola"</td>
+            </tr>
+        </table>
+        <pre>
+let correo = "ALUMNO@GMAIL.COM";
+let limpio = correo.toLowerCase();  // "alumno@gmail.com"
+
+// Validar que un email tenga @
+if (limpio.includes("@")) {
+    alert("Email valido");
+} else {
+    alert("Falta la @");
+}
+        </pre>
+
+        <div class="demo">
+            <p>Validador basico de email:</p>
+            <button onclick="demoString()">Probar</button>
+            <div class="resultado" id="res-string"></div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>El objeto Date</h2>
+        <p>
+            El objeto <code>Date</code> permite trabajar con fechas y horas.
+            A diferencia de <code>Math</code>, este si se crea con <code>new</code>.
+        </p>
+        <div class="nota">
+            <code>getMonth()</code> devuelve los meses de 0 a 11 (0 = enero, 11 = diciembre).
+            Hay que sumarle 1 para mostrarlo correctamente.
+        </div>
+        <table>
+            <tr>
+                <th>Metodo</th>
+                <th>Que devuelve</th>
+            </tr>
+            <tr><td><code>getFullYear()</code></td><td>Año con 4 digitos (ej: 2025)</td></tr>
+            <tr><td><code>getMonth()</code></td><td>Mes del 0 al 11 (enero = 0)</td></tr>
+            <tr><td><code>getDate()</code></td><td>Dia del mes del 1 al 31</td></tr>
+            <tr><td><code>getDay()</code></td><td>Dia de la semana del 0 al 6 (domingo = 0)</td></tr>
+            <tr><td><code>getHours()</code></td><td>Hora del 0 al 23</td></tr>
+        </table>
+        <pre>
+let hoy = new Date();
+
+alert("Año: " + hoy.getFullYear());
+alert("Mes: " + (hoy.getMonth() + 1));  // +1 porque empieza en 0
+alert("Dia: " + hoy.getDate());
+
+// Comprobar si hoy es fin de semana
+let diaSemana = hoy.getDay();  // 0=domingo, 6=sabado
+if (diaSemana === 0 || diaSemana === 6) {
+    alert("Es fin de semana!");
+} else {
+    alert("Dia laborable.");
+}
+        </pre>
+
+        <div class="demo">
+            <p>Fecha y hora actuales del sistema:</p>
+            <button onclick="demoDate()">Mostrar fecha</button>
+            <div class="resultado" id="res-date" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoDados() {
+        let dado1 = Math.floor(Math.random() * 6) + 1;
+        let dado2 = Math.floor(Math.random() * 6) + 1;
+        let res = document.getElementById("res-math");
+        res.textContent = "Dado 1: " + dado1 + "  |  Dado 2: " + dado2 + "  |  Total: " + (dado1 + dado2);
+        res.style.display = "block";
+    }
+
+    function demoString() {
+        let email = prompt("Introduce un email:");
+        let res = document.getElementById("res-string");
+        if (email === null) return;
+        if (email.includes("@") && email.includes(".")) {
+            res.textContent = "\"" + email.toLowerCase() + "\" parece un email valido.";
+        } else {
+            res.textContent = "\"" + email + "\" no es un email valido (falta @ o punto).";
+        }
+        res.style.display = "block";
+    }
+
+    function demoDate() {
+        let dias   = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"];
+        let meses  = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+        let hoy = new Date();
+        let texto = "Fecha: " + hoy.getDate() + " de " + meses[hoy.getMonth()] + " de " + hoy.getFullYear()
+                  + "\nHora:  " + hoy.getHours() + ":" + String(hoy.getMinutes()).padStart(2, "0")
+                  + "\nDia:   " + dias[hoy.getDay()];
+
+        if (hoy.getDay() === 0 || hoy.getDay() === 6) {
+            texto += "\nEs fin de semana!";
+        } else {
+            texto += "\nDia laborable.";
+        }
+
+        let res = document.getElementById("res-date");
+        res.textContent = texto;
+        res.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

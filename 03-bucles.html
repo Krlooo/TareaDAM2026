@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucles - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html" class="activo">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 03 - Bucles</h1>
+    <p>Los bucles ejecutan un bloque de codigo de forma repetida. Veremos el for y el while.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Para que sirven los bucles</h2>
+        <p>
+            Sin bucles, para mostrar los numeros del 1 al 100 tendrias que escribir 100 lineas.
+            Con un bucle lo haces en 3 lineas. Los bucles repiten codigo mientras se cumpla una condicion.
+        </p>
+        <p>JavaScript tiene dos bucles principales: <code>for</code> para contar y <code>while</code> para esperar.</p>
+    </div>
+
+    <div class="seccion">
+        <h2>El bucle for</h2>
+        <p>
+            Lo usamos cuando sabemos de antemano cuantas veces queremos repetir algo.
+            Tiene tres partes separadas por punto y coma dentro de los parentesis:
+        </p>
+        <pre>
+for (inicializacion; condicion; actualizacion) {
+    // codigo que se repite
+}
+        </pre>
+        <ul>
+            <li><strong>Inicializacion</strong> (<code>let i = 0</code>): se ejecuta UNA sola vez al inicio.</li>
+            <li><strong>Condicion</strong> (<code>i &lt; 5</code>): se comprueba antes de cada vuelta. Si es false, para.</li>
+            <li><strong>Actualizacion</strong> (<code>i++</code>): se ejecuta al final de cada vuelta.</li>
+        </ul>
+        <pre>
+// Muestra los numeros del 1 al 5
+for (let i = 1; i <= 5; i++) {
+    console.log("Vuelta numero " + i);
+}
+        </pre>
+        <div class="nota">
+            La variable contadora normalmente se llama <code>i</code> (de index).
+            Si hay bucles dentro de bucles se usan <code>j</code>, <code>k</code>, etc.
+        </div>
+
+        <div class="demo">
+            <p>Genera una tabla de multiplicar:</p>
+            <button onclick="demoFor()">Probar</button>
+            <div class="resultado" id="res-for" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>El bucle while</h2>
+        <p>
+            Lo usamos cuando no sabemos cuantas veces se va a repetir, porque depende de algo externo
+            como un dato del usuario o un numero aleatorio.
+        </p>
+        <pre>
+while (condicion) {
+    // codigo que se repite
+}
+        </pre>
+        <pre>
+// Sigue pidiendo numeros hasta que el usuario ponga 0
+let numero = Number(prompt("Escribe un numero (0 para salir):"));
+
+while (numero !== 0) {
+    alert("El doble de " + numero + " es " + numero * 2);
+    numero = Number(prompt("Otro numero (0 para salir):"));
+}
+        </pre>
+        <div class="aviso">
+            Peligro: Bucle infinito. Si te olvidas de modificar la variable que controla la condicion,
+            el bucle nunca termina y bloquea el navegador. Hay que asegurarse de que la condicion
+            pueda volverse false en algun momento.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Cuando usar for y cuando usar while</h2>
+        <table>
+            <tr>
+                <th></th>
+                <th>for</th>
+                <th>while</th>
+            </tr>
+            <tr>
+                <td>Cuando usarlo</td>
+                <td>Sabemos el numero de repeticiones</td>
+                <td>No sabemos cuantas veces</td>
+            </tr>
+            <tr>
+                <td>Contador</td>
+                <td>Integrado en la propia estructura</td>
+                <td>Hay que gestionarlo manualmente</td>
+            </tr>
+            <tr>
+                <td>Ejemplo tipico</td>
+                <td>Recorrer un array, tabla de multiplicar</td>
+                <td>Pedir datos hasta que el usuario acierte</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoFor() {
+        let num = Number(prompt("De que numero quieres la tabla de multiplicar?"));
+        let res = document.getElementById("res-for");
+        if (isNaN(num)) {
+            res.textContent = "Introduce un numero valido.";
+            res.style.display = "block";
+            return;
+        }
+        let texto = "";
+        for (let i = 1; i <= 10; i++) {
+            texto += num + " x " + i + " = " + (num * i) + "\n";
+        }
+        res.textContent = texto;
+        res.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

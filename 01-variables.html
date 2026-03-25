@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html" class="activo">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 01 - Variables y Tipos de Datos</h1>
+    <p>Como declarar variables en JavaScript y que tipos de datos podemos guardar.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Que es una variable</h2>
+        <p>
+            Una variable es un espacio en la memoria con un nombre para guardar datos.
+            En JavaScript usamos <code>let</code> y <code>const</code> para crearlas.
+        </p>
+        <p>
+            El signo <code>=</code> no es una igualdad matematica, es un operador de asignacion:
+            toma el valor de la derecha y lo mete en la variable de la izquierda.
+        </p>
+        <pre>
+// Declarar y asignar en la misma linea
+let nombre = "Ana";
+let edad   = 22;
+
+// Primero declarar, luego asignar
+let puntos;
+puntos = 100;
+puntos = 200;  // reasignacion, esta permitido con let
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>let vs const</h2>
+        <p>La diferencia principal es si el valor puede cambiar despues de asignarlo.</p>
+        <table>
+            <tr>
+                <th>Palabra clave</th>
+                <th>Se puede reasignar</th>
+                <th>Cuando usarla</th>
+            </tr>
+            <tr>
+                <td><code>let</code></td>
+                <td>Si</td>
+                <td>Cuando el valor va a cambiar (contadores, datos del usuario...)</td>
+            </tr>
+            <tr>
+                <td><code>const</code></td>
+                <td>No</td>
+                <td>Cuando el valor es fijo (IVA, PI, nombre de empresa...)</td>
+            </tr>
+        </table>
+        <pre>
+const iva = 0.21;     // el IVA no cambia
+// iva = 0.25;        // ERROR: no se puede reasignar una const
+
+let vidas = 3;
+vidas = vidas - 1;   // vidas ahora vale 2, esto si esta permitido
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>Tipos de Datos</h2>
+        <p>JavaScript es debilmente tipado: una variable puede guardar cualquier tipo de dato.</p>
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Ejemplo</th>
+                <th>Descripcion</th>
+            </tr>
+            <tr>
+                <td><code>String</code></td>
+                <td><code>"Hola mundo"</code></td>
+                <td>Texto entre comillas simples, dobles o backticks</td>
+            </tr>
+            <tr>
+                <td><code>Number</code></td>
+                <td><code>42</code> / <code>3.14</code></td>
+                <td>Numeros enteros y decimales (no hay int/float separados)</td>
+            </tr>
+            <tr>
+                <td><code>Boolean</code></td>
+                <td><code>true</code> / <code>false</code></td>
+                <td>Solo dos valores posibles: verdadero o falso</td>
+            </tr>
+            <tr>
+                <td><code>Undefined</code></td>
+                <td><code>undefined</code></td>
+                <td>Variable declarada pero sin valor todavia</td>
+            </tr>
+            <tr>
+                <td><code>Null</code></td>
+                <td><code>null</code></td>
+                <td>Intencionalmente vacio, representa "nada"</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="seccion">
+        <h2>Interaccion con el usuario</h2>
+        <p>Para pedir o mostrar datos en el navegador usamos estas funciones:</p>
+        <ul>
+            <li><code>alert("mensaje")</code> — muestra un mensaje emergente</li>
+            <li><code>prompt("pregunta")</code> — pide un dato al usuario, lo devuelve como String</li>
+            <li><code>console.log(valor)</code> — imprime en la consola del navegador (F12)</li>
+        </ul>
+        <div class="nota">
+            Importante: <code>prompt</code> siempre devuelve un String aunque el usuario escriba un numero.
+            Para convertirlo hay que usar <code>Number()</code>:
+            <code>let n = Number(prompt("Numero:"));</code>
+        </div>
+        <pre>
+let nombreUsuario = prompt("Como te llamas?");
+alert("Hola, " + nombreUsuario + "!");
+
+let numero = Number(prompt("Dime un numero:"));
+console.log("El doble es: " + numero * 2);
+        </pre>
+
+        <div class="demo">
+            <p>Prueba estos ejemplos:</p>
+            <button onclick="demoAlert()">alert()</button>
+            <button onclick="demoPrompt()">prompt() + Number()</button>
+            <div class="resultado" id="res1"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoAlert() {
+        alert("Esto es un alert!");
+        document.getElementById("res1").textContent = "Se ejecuto alert()";
+        document.getElementById("res1").style.display = "block";
+    }
+    function demoPrompt() {
+        let n = Number(prompt("Escribe un numero:"));
+        if (!isNaN(n)) {
+            document.getElementById("res1").textContent = "Escribiste " + n + ". El doble es " + (n * 2);
+        } else {
+            document.getElementById("res1").textContent = "Eso no es un numero valido.";
+        }
+        document.getElementById("res1").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

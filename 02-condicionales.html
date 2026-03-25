@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condicionales - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html" class="activo">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 02 - Condicionales</h1>
+    <p>El if/else nos permite tomar decisiones segun si se cumple una condicion.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Para que sirve el if</h2>
+        <p>
+            El <code>if</code> es una estructura de control de flujo. Imagina el codigo como una carretera:
+            el <code>if</code> es un desvio que solo se abre si se cumple una condicion.
+            Si la condicion es <code>true</code> se ejecuta el bloque, si es <code>false</code> se salta.
+        </p>
+        <pre>
+if (condicion) {
+    // este codigo solo se ejecuta si la condicion es TRUE
+}
+        </pre>
+    </div>
+
+    <div class="seccion">
+        <h2>Operadores de Comparacion</h2>
+        <p>Para que el <code>if</code> funcione, la condicion tiene que dar <code>true</code> o <code>false</code>. Para eso usamos estos operadores:</p>
+        <table>
+            <tr>
+                <th>Operador</th>
+                <th>Significado</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td><code>===</code></td>
+                <td>Igual en valor y tipo</td>
+                <td><code>5 === 5</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>!==</code></td>
+                <td>Diferente</td>
+                <td><code>5 !== 3</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>&gt;</code></td>
+                <td>Mayor que</td>
+                <td><code>10 &gt; 5</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>&lt;</code></td>
+                <td>Menor que</td>
+                <td><code>3 &lt; 8</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>&gt;=</code></td>
+                <td>Mayor o igual</td>
+                <td><code>5 &gt;= 5</code> → true</td>
+            </tr>
+            <tr>
+                <td><code>&lt;=</code></td>
+                <td>Menor o igual</td>
+                <td><code>4 &lt;= 6</code> → true</td>
+            </tr>
+        </table>
+        <div class="nota">
+            Siempre usa <code>===</code> en vez de <code>==</code>. El doble igual no comprueba el tipo de dato
+            y puede dar resultados raros: <code>"5" == 5</code> da <code>true</code>,
+            pero <code>"5" === 5</code> da <code>false</code>.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>if / else</h2>
+        <p>
+            El <code>else</code> no lleva condicion propia. Es el "si no se cumple lo anterior, haz esto".
+        </p>
+        <pre>
+let temperatura = Number(prompt("Que temperatura hace?"));
+
+if (temperatura > 30) {
+    alert("Hace calor, lleva agua.");
+} else {
+    alert("Temperatura agradable, disfruta el dia.");
+}
+        </pre>
+
+        <div class="demo">
+            <p>Comprueba si eres mayor de edad:</p>
+            <button onclick="demoEdad()">Probar</button>
+            <div class="resultado" id="res-if"></div>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>else if (multiples condiciones)</h2>
+        <p>
+            Cuando hay mas de dos caminos posibles usamos <code>else if</code>. El programa va de arriba
+            a abajo y entra en el primer bloque cuya condicion sea verdadera.
+        </p>
+        <pre>
+let nota = Number(prompt("Introduce tu nota (0-10):"));
+
+if (nota >= 9) {
+    alert("Sobresaliente");
+} else if (nota >= 7) {
+    alert("Notable");
+} else if (nota >= 5) {
+    alert("Aprobado");
+} else {
+    alert("Suspenso");
+}
+        </pre>
+
+        <div class="demo">
+            <p>Calculadora de notas:</p>
+            <button onclick="demoNota()">Probar</button>
+            <div class="resultado" id="res-nota"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function demoEdad() {
+        let edad = Number(prompt("Cuantos anos tienes?"));
+        let res = document.getElementById("res-if");
+        if (isNaN(edad)) {
+            res.textContent = "Introduce un numero valido.";
+        } else if (edad >= 18) {
+            res.textContent = "Eres mayor de edad (" + edad + " anos).";
+        } else {
+            res.textContent = "Eres menor de edad (" + edad + " anos).";
+        }
+        res.style.display = "block";
+    }
+
+    function demoNota() {
+        let nota = Number(prompt("Introduce una nota del 0 al 10:"));
+        let res = document.getElementById("res-nota");
+        let texto;
+        if (isNaN(nota) || nota < 0 || nota > 10) {
+            texto = "Nota no valida.";
+        } else if (nota >= 9) {
+            texto = "Sobresaliente (" + nota + ")";
+        } else if (nota >= 7) {
+            texto = "Notable (" + nota + ")";
+        } else if (nota >= 5) {
+            texto = "Aprobado (" + nota + ")";
+        } else {
+            texto = "Suspenso (" + nota + ")";
+        }
+        res.textContent = texto;
+        res.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
