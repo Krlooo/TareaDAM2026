@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modulo codigo="LMSGI">
+    <nombre>Lenguajes de Marcas y Sistemas de Gestion de Informacion</nombre>
+    <ciclo>DAM</ciclo>
+    <horasSemanales>4</horasSemanales>
+    <caracter>obligatorio</caracter>
+    <fechaInicio>2010-09-15</fechaInicio>
+    <fechaFin>2011-06-30</fechaFin>
+
+    <alumnos>
+
+        <alumno nif="16965696L">
+            <nombre>Ana</nombre>
+            <apellidos>Fernandez Gutierrez</apellidos>
+            <telefono>789654321</telefono>
+            <email>ana.fdezgtrrez@hotmail.com</email>
+            <direccion>
+                <calle>C/ El Percebe, 13</calle>
+                <poblacion>Santander</poblacion>
+                <codigoPostal>39302</codigoPostal>
+            </direccion>
+            <faltas/>
+            <nota/>
+        </alumno>
+
+        <alumno nif="98765432H">
+            <nombre>Pepito</nombre>
+            <apellidos>Grillo</apellidos>
+            <telefono>656566555</telefono>
+            <email>yhyh@yahoo.com</email>
+            <direccion>
+                <calle>Avd. El Pez, 5</calle>
+                <poblacion>Suances</poblacion>
+                <codigoPostal>39401</codigoPostal>
+            </direccion>
+            <faltas>0</faltas>
+            <nota>apto</nota>
+        </alumno>
+
+    </alumnos>
+</modulo>

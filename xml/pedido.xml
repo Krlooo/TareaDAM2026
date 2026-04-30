@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido id="P-2026-00125">
+
+    <fecha>2026-04-30</fecha>
+    <hora>13:42:15</hora>
+
+    <usuario>
+        <nombreUsuario>krlooo</nombreUsuario>
+        <nombreCompleto>Carlos Munoz Garcia</nombreCompleto>
+        <direccionEnvio>
+            <calle>Calle Mayor, 12</calle>
+            <poblacion>Madrid</poblacion>
+            <codigoPostal>28001</codigoPostal>
+        </direccionEnvio>
+    </usuario>
+
+    <articulos>
+
+        <articulo>
+            <codigo>ART-001</codigo>
+            <descripcion>Camiseta de algodon talla M color negro</descripcion>
+            <precio moneda="EUR">15.99</precio>
+        </articulo>
+
+        <articulo>
+            <codigo>ART-052</codigo>
+            <descripcion>Zapatillas deportivas talla 42</descripcion>
+            <precio moneda="EUR">49.95</precio>
+        </articulo>
+
+        <articulo>
+            <codigo>ART-117</codigo>
+            <descripcion>Mochila escolar negra con bolsillo lateral</descripcion>
+            <precio moneda="EUR">22.50</precio>
+        </articulo>
+
+    </articulos>
+
+</pedido>

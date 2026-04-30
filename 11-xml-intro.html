@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduccion al XML - UD6</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .arbol {
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            border-left: 3px solid #1a5276;
+            padding: 14px 16px;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 10px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .pasos-metodo {
+            list-style: decimal;
+            margin-left: 22px;
+            font-size: 0.88rem;
+            color: #444;
+            line-height: 1.6;
+        }
+        .pasos-metodo li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">DAM - Tareas</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="11-xml-intro.html" class="activo">Introduccion XML</a>
+        <a href="12-xml-ejercicios.html">Ejercicios XML</a>
+        <a href="13-xml-cuestionario.html">Cuestionario XML</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 11 - Introduccion al XML</h1>
+    <p>Que es XML, su sintaxis y como crear documentos XML a partir de diagramas o enunciados.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Que es XML</h2>
+        <p>
+            XML viene de las siglas <strong>eXtensible Markup Language</strong> (lenguaje de marcado extensible).
+            Es un formato de texto plano para almacenar y transportar datos de forma estructurada.
+        </p>
+        <p>A diferencia de HTML, XML <strong>no tiene etiquetas predefinidas</strong>: nosotros decidimos como llamarlas segun lo que vayamos a guardar. Por eso es "extensible".</p>
+        <p>Para que sirve:</p>
+        <ul>
+            <li>Intercambio de datos entre sistemas (APIs, web services).</li>
+            <li>Archivos de configuracion (Maven, Android, etc.).</li>
+            <li>Formatos derivados: SVG, RSS, XHTML, .docx (es XML por dentro).</li>
+            <li>Cualquier cosa que tenga estructura de arbol.</li>
+        </ul>
+        <div class="nota">
+            XML es <strong>texto plano</strong>: lo puedes abrir con cualquier editor (Notepad++, VSCode, Bloc de notas).
+            No necesitas un programa especial para crearlo.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Sintaxis basica</h2>
+        <p>Todo documento XML tiene esta estructura minima:</p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;raiz&gt;
+    &lt;elemento&gt;contenido&lt;/elemento&gt;
+    &lt;elemento atributo="valor"&gt;otro contenido&lt;/elemento&gt;
+    &lt;!-- esto es un comentario --&gt;
+    &lt;vacio/&gt;
+&lt;/raiz&gt;
+        </pre>
+        <p>Las partes que hay que entender:</p>
+        <table>
+            <tr>
+                <th>Parte</th>
+                <th>Que es</th>
+            </tr>
+            <tr>
+                <td><code>&lt;?xml ... ?&gt;</code></td>
+                <td>El prologo. Indica que es un XML, su version y la codificacion.</td>
+            </tr>
+            <tr>
+                <td><code>&lt;raiz&gt;</code></td>
+                <td>El elemento raiz. <strong>Solo puede haber uno</strong> y envuelve a todo lo demas.</td>
+            </tr>
+            <tr>
+                <td>Etiquetas</td>
+                <td>Tienen apertura <code>&lt;x&gt;</code> y cierre <code>&lt;/x&gt;</code>. Si no tienen contenido se pueden cerrar asi: <code>&lt;x/&gt;</code>.</td>
+            </tr>
+            <tr>
+                <td>Atributos</td>
+                <td>Datos extra que metemos en la propia etiqueta: <code>&lt;persona edad="25"&gt;</code>. Siempre entre comillas.</td>
+            </tr>
+            <tr>
+                <td>Comentarios</td>
+                <td><code>&lt;!-- texto --&gt;</code>. No se procesan, son solo para el programador.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="seccion">
+        <h2>Reglas de un XML "bien formado"</h2>
+        <p>Un documento esta bien formado cuando cumple las reglas sintacticas. Si falla alguna, no se puede procesar.</p>
+        <ol class="pasos-metodo">
+            <li>Tiene <strong>un unico elemento raiz</strong> que envuelve a todos los demas.</li>
+            <li>Toda etiqueta abierta tiene que estar cerrada.</li>
+            <li>Las etiquetas tienen que estar correctamente <strong>anidadas</strong> (la ultima en abrirse es la primera en cerrarse).</li>
+            <li>Es <strong>sensible a mayusculas</strong>: <code>&lt;Libro&gt;</code> no es lo mismo que <code>&lt;libro&gt;</code>.</li>
+            <li>Los valores de los atributos siempre van entre comillas (simples o dobles).</li>
+            <li>Los nombres de etiquetas no pueden empezar por un numero ni contener espacios.</li>
+            <li>Hay caracteres reservados que se sustituyen por entidades: <code>&amp;lt;</code> para &lt;, <code>&amp;gt;</code> para &gt;, <code>&amp;amp;</code> para &amp;.</li>
+        </ol>
+        <div class="aviso">
+            Cuidado con confundir <strong>bien formado</strong> con <strong>valido</strong>.
+            Bien formado = cumple la sintaxis. Valido = ademas cumple un esquema (DTD o XSD).
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Crear un XML con un editor</h2>
+        <p>No hace falta ningun software especial. Pasos basicos:</p>
+        <ol class="pasos-metodo">
+            <li>Abrir un editor de texto: <strong>Notepad++</strong>, <strong>VSCode</strong>, Sublime, o incluso el Bloc de notas.</li>
+            <li>Crear un archivo nuevo y guardarlo con extension <code>.xml</code> y codificacion <strong>UTF-8</strong>.</li>
+            <li>Empezar siempre con el prologo: <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>.</li>
+            <li>Crear el elemento raiz y, dentro, los demas elementos.</li>
+            <li>Indentar bien las etiquetas anidadas para que se lea facil.</li>
+            <li>Para comprobar que esta bien formado se puede abrir el archivo en un navegador (Chrome, Firefox): si lo muestra como arbol esta bien, si da error de parseo es que falla algo.</li>
+        </ol>
+        <div class="nota">
+            En Notepad++ se puede instalar el plugin <strong>XML Tools</strong> que permite validar, formatear e indentar
+            el documento automaticamente.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>XML a partir de un diagrama</h2>
+        <p>Cuando nos dan un diagrama de arbol, cada nodo padre se convierte en un elemento que envuelve a sus hijos. Las hojas del arbol son los datos.</p>
+
+        <p>Por ejemplo, este diagrama:</p>
+        <div class="arbol">                       biblioteca
+                            |
+              +-------------+-------------+
+              |                           |
+           libro                       libro
+              |                           |
+    +----+----+----+              +----+----+----+
+    |    |    |    |              |    |    |    |
+ titulo autor anno editorial   titulo autor anno editorial</div>
+
+        <p>Se traduce a este XML:</p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;biblioteca&gt;
+    &lt;libro&gt;
+        &lt;titulo&gt;Don Quijote de la Mancha&lt;/titulo&gt;
+        &lt;autor&gt;Miguel de Cervantes&lt;/autor&gt;
+        &lt;anno&gt;1605&lt;/anno&gt;
+        &lt;editorial&gt;Catedra&lt;/editorial&gt;
+    &lt;/libro&gt;
+    &lt;libro&gt;
+        &lt;titulo&gt;1984&lt;/titulo&gt;
+        &lt;autor&gt;George Orwell&lt;/autor&gt;
+        &lt;anno&gt;1949&lt;/anno&gt;
+        &lt;editorial&gt;Debolsillo&lt;/editorial&gt;
+    &lt;/libro&gt;
+&lt;/biblioteca&gt;
+        </pre>
+        <div class="nota">
+            La raiz del arbol es siempre el elemento raiz del XML. Los nodos intermedios son contenedores y las hojas
+            (las puntas) suelen tener el contenido de texto.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>XML a partir de un enunciado</h2>
+        <p>Muchas veces no nos dan un diagrama, sino un texto en lenguaje natural. La metodologia para sacar un XML es:</p>
+        <ol class="pasos-metodo">
+            <li><strong>Identificar la entidad principal</strong> (sera el elemento raiz). Suele ser el "tema" del enunciado.</li>
+            <li><strong>Identificar las sub-entidades</strong> que se repiten (alumnos, libros, articulos...).</li>
+            <li><strong>Listar los datos</strong> que se piden de cada una (nombre, edad, precio...).</li>
+            <li><strong>Decidir que es elemento y que es atributo:</strong> los datos que identifican (id, nif, codigo) suelen ir como atributo. Los datos en si suelen ir como elementos.</li>
+            <li><strong>Construir el arbol</strong> jerarquico desde la raiz hacia las hojas.</li>
+        </ol>
+
+        <p>Ejemplo. Enunciado:</p>
+        <div class="nota">
+            "Una empresa tiene varios empleados. De cada empleado guardamos su DNI, nombre, cargo y salario."
+        </div>
+
+        <p>Aplicando la metodologia:</p>
+        <ul>
+            <li>Entidad principal: <strong>empresa</strong> (raiz).</li>
+            <li>Sub-entidad repetida: <strong>empleado</strong>.</li>
+            <li>Datos del empleado: DNI, nombre, cargo, salario.</li>
+            <li>El DNI identifica univocamente -&gt; va como atributo. Los demas, como elementos.</li>
+        </ul>
+
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;empresa&gt;
+    &lt;empleado dni="12345678A"&gt;
+        &lt;nombre&gt;Carlos Munoz&lt;/nombre&gt;
+        &lt;cargo&gt;Programador&lt;/cargo&gt;
+        &lt;salario&gt;28000&lt;/salario&gt;
+    &lt;/empleado&gt;
+    &lt;empleado dni="87654321B"&gt;
+        &lt;nombre&gt;Maria Lopez&lt;/nombre&gt;
+        &lt;cargo&gt;Disenadora&lt;/cargo&gt;
+        &lt;salario&gt;26000&lt;/salario&gt;
+    &lt;/empleado&gt;
+&lt;/empresa&gt;
+        </pre>
+
+        <p>En el siguiente tema aplicamos esta misma metodologia a 4 enunciados reales (agenda, recetas, alumnos y pedido de compra).</p>
+    </div>
+
+</div>
+
+<footer>UD6 - XML | DAM | IES Juan Bosco</footer>
+
+</body>
+</html>

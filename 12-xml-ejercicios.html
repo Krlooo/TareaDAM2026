@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios XML - UD6</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ejercicio-cabecera {
+            background: #1a5276;
+            color: white;
+            padding: 10px 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 26px 0 12px;
+            border-radius: 3px;
+        }
+        .ejercicio-cabecera:first-child {
+            margin-top: 0;
+        }
+        .descarga {
+            font-size: 0.83rem;
+            margin: 6px 0 12px;
+        }
+        .descarga a {
+            color: #1a5276;
+            text-decoration: none;
+            background: #eaf4fb;
+            border: 1px solid #aed6f1;
+            padding: 4px 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .descarga a:hover {
+            background: #d4e9f7;
+        }
+        .receta-original {
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: #555;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+        .receta-original strong {
+            color: #1a5276;
+        }
+        .barra-imprimir {
+            text-align: right;
+            margin-bottom: 14px;
+        }
+        .barra-imprimir button {
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            border-radius: 3px;
+        }
+        .barra-imprimir button:hover {
+            background-color: #154360;
+        }
+
+        @media print {
+            header, footer, .barra-imprimir, .descarga {
+                display: none !important;
+            }
+            .cabecera-pagina {
+                background: white;
+                color: black;
+                padding: 0 0 14px;
+                text-align: left;
+                border-bottom: 2px solid #1a5276;
+            }
+            .cabecera-pagina h1, .cabecera-pagina p {
+                color: black;
+            }
+            .seccion {
+                border: none;
+                padding: 0;
+                page-break-inside: avoid;
+                margin-bottom: 16px;
+            }
+            .ejercicio-cabecera {
+                background: white;
+                color: black;
+                border-bottom: 2px solid #1a5276;
+                padding: 6px 0;
+            }
+            pre {
+                font-size: 0.78rem;
+                page-break-inside: avoid;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">DAM - Tareas</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="11-xml-intro.html">Introduccion XML</a>
+        <a href="12-xml-ejercicios.html" class="activo">Ejercicios XML</a>
+        <a href="13-xml-cuestionario.html">Cuestionario XML</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 12 - Ejercicios XML</h1>
+    <p>Cuatro ejercicios de creacion de XML a partir de enunciados (6.B.2). Cada uno tiene su descripcion y el XML resultante.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="barra-imprimir">
+        <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+    </div>
+
+    <div class="seccion">
+        <h2>Indice de ejercicios</h2>
+        <ol>
+            <li><a href="#ej1">Agenda de telefonos</a></li>
+            <li><a href="#ej2">Receta de cocina (Sopa de cebolla)</a></li>
+            <li><a href="#ej3">Alumnos del modulo de Lenguajes de Marcas</a></li>
+            <li><a href="#ej4">Pedido de una app de compras</a></li>
+        </ol>
+        <div class="nota">
+            Para entregar la tarea en un solo PDF, pulsa el boton "Imprimir" de arriba y selecciona "Guardar como PDF" en el destino.
+            La hoja esta preparada para imprimirse limpia (sin cabecera ni navegacion).
+        </div>
+    </div>
+
+    <!-- ============ EJERCICIO 1 ============ -->
+    <div class="ejercicio-cabecera" id="ej1">Ejercicio 1 - Agenda de telefonos</div>
+
+    <div class="seccion">
+        <h2>Enunciado</h2>
+        <p>
+            Disenar un documento valido en XML que permita estructurar la informacion de una agenda de telefonos,
+            suponiendo que la informacion que podemos tener de una persona es su nombre y apellidos, su direccion
+            y sus telefonos, que pueden ser el telefono de casa, el movil y el telefono del trabajo.
+        </p>
+
+        <h2>Analisis</h2>
+        <ul>
+            <li><strong>Entidad principal (raiz):</strong> agenda.</li>
+            <li><strong>Sub-entidad repetida:</strong> contacto.</li>
+            <li><strong>Datos de cada contacto:</strong> nombre, apellidos, direccion (calle, poblacion, CP) y telefonos.</li>
+            <li>
+                Como puede haber varios telefonos del mismo contacto y de tipos distintos, los meto en un contenedor
+                <code>&lt;telefonos&gt;</code>. Para distinguir el tipo, uso un <strong>atributo</strong>
+                <code>tipo</code> en cada uno (casa, movil, trabajo). Asi un sistema podria filtrar facilmente.
+            </li>
+        </ul>
+
+        <h2>XML resultante</h2>
+        <p class="descarga"><a href="xml/agenda.xml" target="_blank">Abrir agenda.xml</a></p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;agenda&gt;
+
+    &lt;contacto&gt;
+        &lt;nombre&gt;Carlos&lt;/nombre&gt;
+        &lt;apellidos&gt;Munoz Garcia&lt;/apellidos&gt;
+        &lt;direccion&gt;
+            &lt;calle&gt;Calle Mayor, 12&lt;/calle&gt;
+            &lt;poblacion&gt;Madrid&lt;/poblacion&gt;
+            &lt;codigoPostal&gt;28001&lt;/codigoPostal&gt;
+        &lt;/direccion&gt;
+        &lt;telefonos&gt;
+            &lt;telefono tipo="casa"&gt;911234567&lt;/telefono&gt;
+            &lt;telefono tipo="movil"&gt;666123456&lt;/telefono&gt;
+            &lt;telefono tipo="trabajo"&gt;915551122&lt;/telefono&gt;
+        &lt;/telefonos&gt;
+    &lt;/contacto&gt;
+
+    &lt;contacto&gt;
+        &lt;nombre&gt;Maria&lt;/nombre&gt;
+        &lt;apellidos&gt;Lopez Sanchez&lt;/apellidos&gt;
+        &lt;direccion&gt;
+            &lt;calle&gt;Avenida del Sol, 45&lt;/calle&gt;
+            &lt;poblacion&gt;Sevilla&lt;/poblacion&gt;
+            &lt;codigoPostal&gt;41001&lt;/codigoPostal&gt;
+        &lt;/direccion&gt;
+        &lt;telefonos&gt;
+            &lt;telefono tipo="casa"&gt;954112233&lt;/telefono&gt;
+            &lt;telefono tipo="movil"&gt;677998877&lt;/telefono&gt;
+        &lt;/telefonos&gt;
+    &lt;/contacto&gt;
+
+    &lt;contacto&gt;
+        &lt;nombre&gt;Javier&lt;/nombre&gt;
+        &lt;apellidos&gt;Ruiz Perez&lt;/apellidos&gt;
+        &lt;direccion&gt;
+            &lt;calle&gt;Plaza Espana, 7&lt;/calle&gt;
+            &lt;poblacion&gt;Valencia&lt;/poblacion&gt;
+            &lt;codigoPostal&gt;46001&lt;/codigoPostal&gt;
+        &lt;/direccion&gt;
+        &lt;telefonos&gt;
+            &lt;telefono tipo="movil"&gt;655443322&lt;/telefono&gt;
+            &lt;telefono tipo="trabajo"&gt;963334455&lt;/telefono&gt;
+        &lt;/telefonos&gt;
+    &lt;/contacto&gt;
+
+&lt;/agenda&gt;
+        </pre>
+    </div>
+
+    <!-- ============ EJERCICIO 2 ============ -->
+    <div class="ejercicio-cabecera" id="ej2">Ejercicio 2 - Receta de cocina</div>
+
+    <div class="seccion">
+        <h2>Enunciado</h2>
+        <p>
+            Disenar un documento valido en XML que permita estructurar la informacion de las recetas de cocina de un restaurante
+            y aplicarlo a la siguiente receta. Hay que hacerlo de modo que un sistema informatico pueda realizar busquedas
+            por ingredientes, cantidad de comensales o nombre de la receta.
+        </p>
+
+        <div class="receta-original">
+            <strong>Sopa de cebolla (4 personas)</strong><br><br>
+            <strong>Ingredientes:</strong><br>
+            1 Kg. de cebollas. 2 l. de caldo de carne. 100 gr. mantequilla. 1 cucharada de harina.
+            100 gr. de queso emmental suizo o gruyere rallado. Pan tostado en rebanadas. Tomillo.
+            1 hoja de laurel. Pimienta.<br><br>
+            <strong>Proceso:</strong> Pelar y partir las cebollas en rodajas finas. Rehogarlas con la mantequilla,
+            sal y pimienta a fuego lento hasta que esten transparentes sin dorarse. Anadir la harina sin dejar de remover.
+            Ponerlo en una cazuela con el caldo, el tomillo y el laurel. Dejar cocer a fuego lento durante unos 15 minutos.
+            Poner las rebanadas de pan encima, espolvorear el queso y gratinar al horno.
+        </div>
+
+        <h2>Analisis</h2>
+        <ul>
+            <li><strong>Raiz:</strong> recetario (puede haber varias recetas).</li>
+            <li><strong>Sub-entidad:</strong> receta. Le pongo un atributo <code>id</code> para identificarla.</li>
+            <li>
+                Para que las busquedas sean faciles, separo bien los datos: <code>nombre</code>, <code>comensales</code>,
+                <code>ingredientes</code> (con sus cantidades y unidades como atributos) y <code>proceso</code> (lista de pasos numerados).
+            </li>
+            <li>
+                <strong>Cantidad y unidad como atributos</strong> permite filtrar mejor (ej: buscar todas las recetas
+                que lleven mas de 100gr de algo).
+            </li>
+        </ul>
+
+        <h2>XML resultante</h2>
+        <p class="descarga"><a href="xml/recetas.xml" target="_blank">Abrir recetas.xml</a></p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;recetario&gt;
+
+    &lt;receta id="R001"&gt;
+        &lt;nombre&gt;Sopa de cebolla&lt;/nombre&gt;
+        &lt;comensales&gt;4&lt;/comensales&gt;
+
+        &lt;ingredientes&gt;
+            &lt;ingrediente cantidad="1" unidad="kg"&gt;cebollas&lt;/ingrediente&gt;
+            &lt;ingrediente cantidad="2" unidad="l"&gt;caldo de carne&lt;/ingrediente&gt;
+            &lt;ingrediente cantidad="100" unidad="gr"&gt;mantequilla&lt;/ingrediente&gt;
+            &lt;ingrediente cantidad="1" unidad="cucharada"&gt;harina&lt;/ingrediente&gt;
+            &lt;ingrediente cantidad="100" unidad="gr"&gt;queso emmental suizo o gruyere rallado&lt;/ingrediente&gt;
+            &lt;ingrediente&gt;pan tostado en rebanadas&lt;/ingrediente&gt;
+            &lt;ingrediente&gt;tomillo&lt;/ingrediente&gt;
+            &lt;ingrediente cantidad="1" unidad="hoja"&gt;laurel&lt;/ingrediente&gt;
+            &lt;ingrediente&gt;pimienta&lt;/ingrediente&gt;
+        &lt;/ingredientes&gt;
+
+        &lt;proceso&gt;
+            &lt;paso numero="1"&gt;Pelar y partir las cebollas en rodajas finas.&lt;/paso&gt;
+            &lt;paso numero="2"&gt;Rehogarlas con la mantequilla, sal y pimienta a fuego lento hasta que esten transparentes sin dorarse.&lt;/paso&gt;
+            &lt;paso numero="3"&gt;Anadir la harina sin dejar de remover.&lt;/paso&gt;
+            &lt;paso numero="4"&gt;Ponerlo en una cazuela con el caldo, el tomillo y el laurel.&lt;/paso&gt;
+            &lt;paso numero="5"&gt;Dejar cocer a fuego lento durante unos 15 minutos.&lt;/paso&gt;
+            &lt;paso numero="6"&gt;Poner las rebanadas de pan encima, espolvorear el queso y gratinar al horno.&lt;/paso&gt;
+        &lt;/proceso&gt;
+    &lt;/receta&gt;
+
+&lt;/recetario&gt;
+        </pre>
+    </div>
+
+    <!-- ============ EJERCICIO 3 ============ -->
+    <div class="ejercicio-cabecera" id="ej3">Ejercicio 3 - Alumnos del modulo</div>
+
+    <div class="seccion">
+        <h2>Enunciado</h2>
+        <p>
+            Disenar un documento XML valido para gestionar la informacion de los alumnos de un modulo del ciclo DAM.
+            Aplicarlo al modulo de <strong>Lenguajes de Marcas y Sistemas de Gestion de Informacion</strong>,
+            que tiene 4 horas semanales, es de caracter obligatorio y se imparte entre el 15 de septiembre de 2010
+            y el 30 de junio de 2011. Hay matriculados dos alumnos:
+        </p>
+        <ul>
+            <li><strong>Ana Fernandez Gutierrez</strong>, NIF 16965696L, telefono 789654321, email ana.fdezgtrrez@hotmail.com,
+                C/ El Percebe, 13 de Santander, CP 39302. No hay informacion sobre faltas o notas.</li>
+            <li><strong>Pepito Grillo</strong>, NIF 98765432H, telefono 656566555, email yhyh@yahoo.com,
+                Avd. El Pez, 5 de Suances, CP 39401. Su nota es "apto" y no tiene faltas.</li>
+        </ul>
+
+        <h2>Analisis</h2>
+        <ul>
+            <li><strong>Raiz:</strong> modulo, con un atributo <code>codigo</code>.</li>
+            <li>Datos del modulo: nombre, ciclo, horas semanales, caracter, fecha de inicio y fecha de fin.</li>
+            <li>Dentro del modulo, contenedor <code>alumnos</code> con varios <code>alumno</code>.</li>
+            <li>El <strong>NIF</strong> identifica univocamente al alumno -&gt; va como atributo.</li>
+            <li>La direccion la separo en calle, poblacion y CP para poder filtrar por poblacion.</li>
+            <li>Los datos sin valor (faltas y nota de Ana) los dejo como etiqueta vacia <code>&lt;faltas/&gt;</code>.</li>
+            <li>Las fechas las pongo en formato ISO <code>AAAA-MM-DD</code> para que sean ordenables.</li>
+        </ul>
+
+        <h2>XML resultante</h2>
+        <p class="descarga"><a href="xml/alumnos.xml" target="_blank">Abrir alumnos.xml</a></p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;modulo codigo="LMSGI"&gt;
+    &lt;nombre&gt;Lenguajes de Marcas y Sistemas de Gestion de Informacion&lt;/nombre&gt;
+    &lt;ciclo&gt;DAM&lt;/ciclo&gt;
+    &lt;horasSemanales&gt;4&lt;/horasSemanales&gt;
+    &lt;caracter&gt;obligatorio&lt;/caracter&gt;
+    &lt;fechaInicio&gt;2010-09-15&lt;/fechaInicio&gt;
+    &lt;fechaFin&gt;2011-06-30&lt;/fechaFin&gt;
+
+    &lt;alumnos&gt;
+
+        &lt;alumno nif="16965696L"&gt;
+            &lt;nombre&gt;Ana&lt;/nombre&gt;
+            &lt;apellidos&gt;Fernandez Gutierrez&lt;/apellidos&gt;
+            &lt;telefono&gt;789654321&lt;/telefono&gt;
+            &lt;email&gt;ana.fdezgtrrez@hotmail.com&lt;/email&gt;
+            &lt;direccion&gt;
+                &lt;calle&gt;C/ El Percebe, 13&lt;/calle&gt;
+                &lt;poblacion&gt;Santander&lt;/poblacion&gt;
+                &lt;codigoPostal&gt;39302&lt;/codigoPostal&gt;
+            &lt;/direccion&gt;
+            &lt;faltas/&gt;
+            &lt;nota/&gt;
+        &lt;/alumno&gt;
+
+        &lt;alumno nif="98765432H"&gt;
+            &lt;nombre&gt;Pepito&lt;/nombre&gt;
+            &lt;apellidos&gt;Grillo&lt;/apellidos&gt;
+            &lt;telefono&gt;656566555&lt;/telefono&gt;
+            &lt;email&gt;yhyh@yahoo.com&lt;/email&gt;
+            &lt;direccion&gt;
+                &lt;calle&gt;Avd. El Pez, 5&lt;/calle&gt;
+                &lt;poblacion&gt;Suances&lt;/poblacion&gt;
+                &lt;codigoPostal&gt;39401&lt;/codigoPostal&gt;
+            &lt;/direccion&gt;
+            &lt;faltas&gt;0&lt;/faltas&gt;
+            &lt;nota&gt;apto&lt;/nota&gt;
+        &lt;/alumno&gt;
+
+    &lt;/alumnos&gt;
+&lt;/modulo&gt;
+        </pre>
+    </div>
+
+    <!-- ============ EJERCICIO 4 ============ -->
+    <div class="ejercicio-cabecera" id="ej4">Ejercicio 4 - Pedido de una app de compras</div>
+
+    <div class="seccion">
+        <h2>Enunciado</h2>
+        <p>Una app de compras debe enviar la informacion de cada pedido al servidor en un archivo XML. Para cada pedido se debe generar un archivo XML que contendra:</p>
+        <ul>
+            <li>La fecha (AAAA-MM-DD) y la hora del pedido (hh:mm:ss).</li>
+            <li>Un elemento usuario que contendra el nombre de usuario, el nombre completo y la direccion de envio.</li>
+            <li>La direccion de envio es a su vez un elemento compuesto por calle, poblacion y codigo postal.</li>
+            <li>A continuacion, una lista de articulos. Para cada articulo se incluira el codigo, una descripcion y el precio.</li>
+        </ul>
+        <p>Escribir el archivo XML para un pedido (datos inventados) de 3 articulos.</p>
+
+        <h2>Analisis</h2>
+        <ul>
+            <li><strong>Raiz:</strong> pedido, con un atributo <code>id</code> para tener una referencia unica.</li>
+            <li>Datos directos del pedido: fecha y hora.</li>
+            <li>El <strong>usuario</strong> es un sub-elemento que contiene los datos del cliente y la direccion.</li>
+            <li>La <strong>direccion de envio</strong> es otro sub-elemento (calle, poblacion, CP), no se mete en una sola etiqueta porque asi se puede tratar cada parte por separado.</li>
+            <li>El bloque <strong>articulos</strong> contiene varios articulos. Cada uno tiene su codigo, descripcion y precio. Anado el atributo <code>moneda</code> al precio para que el sistema sepa la divisa.</li>
+        </ul>
+
+        <h2>XML resultante</h2>
+        <p class="descarga"><a href="xml/pedido.xml" target="_blank">Abrir pedido.xml</a></p>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;pedido id="P-2026-00125"&gt;
+
+    &lt;fecha&gt;2026-04-30&lt;/fecha&gt;
+    &lt;hora&gt;13:42:15&lt;/hora&gt;
+
+    &lt;usuario&gt;
+        &lt;nombreUsuario&gt;krlooo&lt;/nombreUsuario&gt;
+        &lt;nombreCompleto&gt;Carlos Munoz Garcia&lt;/nombreCompleto&gt;
+        &lt;direccionEnvio&gt;
+            &lt;calle&gt;Calle Mayor, 12&lt;/calle&gt;
+            &lt;poblacion&gt;Madrid&lt;/poblacion&gt;
+            &lt;codigoPostal&gt;28001&lt;/codigoPostal&gt;
+        &lt;/direccionEnvio&gt;
+    &lt;/usuario&gt;
+
+    &lt;articulos&gt;
+
+        &lt;articulo&gt;
+            &lt;codigo&gt;ART-001&lt;/codigo&gt;
+            &lt;descripcion&gt;Camiseta de algodon talla M color negro&lt;/descripcion&gt;
+            &lt;precio moneda="EUR"&gt;15.99&lt;/precio&gt;
+        &lt;/articulo&gt;
+
+        &lt;articulo&gt;
+            &lt;codigo&gt;ART-052&lt;/codigo&gt;
+            &lt;descripcion&gt;Zapatillas deportivas talla 42&lt;/descripcion&gt;
+            &lt;precio moneda="EUR"&gt;49.95&lt;/precio&gt;
+        &lt;/articulo&gt;
+
+        &lt;articulo&gt;
+            &lt;codigo&gt;ART-117&lt;/codigo&gt;
+            &lt;descripcion&gt;Mochila escolar negra con bolsillo lateral&lt;/descripcion&gt;
+            &lt;precio moneda="EUR"&gt;22.50&lt;/precio&gt;
+        &lt;/articulo&gt;
+
+    &lt;/articulos&gt;
+
+&lt;/pedido&gt;
+        </pre>
+    </div>
+
+</div>
+
+<footer>UD6 - XML | DAM | IES Juan Bosco</footer>
+
+</body>
+</html>

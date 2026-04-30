@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<agenda>
+
+    <contacto>
+        <nombre>Carlos</nombre>
+        <apellidos>Munoz Garcia</apellidos>
+        <direccion>
+            <calle>Calle Mayor, 12</calle>
+            <poblacion>Madrid</poblacion>
+            <codigoPostal>28001</codigoPostal>
+        </direccion>
+        <telefonos>
+            <telefono tipo="casa">911234567</telefono>
+            <telefono tipo="movil">666123456</telefono>
+            <telefono tipo="trabajo">915551122</telefono>
+        </telefonos>
+    </contacto>
+
+    <contacto>
+        <nombre>Maria</nombre>
+        <apellidos>Lopez Sanchez</apellidos>
+        <direccion>
+            <calle>Avenida del Sol, 45</calle>
+            <poblacion>Sevilla</poblacion>
+            <codigoPostal>41001</codigoPostal>
+        </direccion>
+        <telefonos>
+            <telefono tipo="casa">954112233</telefono>
+            <telefono tipo="movil">677998877</telefono>
+        </telefonos>
+    </contacto>
+
+    <contacto>
+        <nombre>Javier</nombre>
+        <apellidos>Ruiz Perez</apellidos>
+        <direccion>
+            <calle>Plaza Espana, 7</calle>
+            <poblacion>Valencia</poblacion>
+            <codigoPostal>46001</codigoPostal>
+        </direccion>
+        <telefonos>
+            <telefono tipo="movil">655443322</telefono>
+            <telefono tipo="trabajo">963334455</telefono>
+        </telefonos>
+    </contacto>
+
+</agenda>
