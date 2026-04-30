@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pregunta {
+            background: white;
+            border: 1px solid #ddd;
+            border-left: 3px solid #1a5276;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            border-radius: 3px;
+        }
+        .pregunta h3 {
+            font-size: 0.95rem;
+            color: #1a5276;
+            margin-bottom: 10px;
+        }
+        .pregunta .num-pregunta {
+            color: #999;
+            font-size: 0.78rem;
+            font-weight: normal;
+            margin-right: 6px;
+        }
+        .opcion {
+            display: block;
+            padding: 6px 0;
+            font-size: 0.88rem;
+            color: #444;
+            cursor: pointer;
+        }
+        .opcion input {
+            margin-right: 8px;
+        }
+        .feedback {
+            margin-top: 8px;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            border-radius: 3px;
+            display: none;
+        }
+        .feedback.bien {
+            background: #d5f5e3;
+            color: #145a32;
+            border-left: 3px solid #27ae60;
+        }
+        .feedback.mal {
+            background: #fadbd8;
+            color: #78281f;
+            border-left: 3px solid #c0392b;
+        }
+        .feedback.sin {
+            background: #fef9e7;
+            color: #7d6608;
+            border-left: 3px solid #f39c12;
+        }
+        .barra-acciones {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .barra-acciones button {
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-radius: 3px;
+            margin: 0 4px;
+        }
+        .barra-acciones button:hover {
+            background-color: #154360;
+        }
+        .barra-acciones button.gris {
+            background: #7f8c8d;
+        }
+        .barra-acciones button.gris:hover {
+            background: #5d6d6e;
+        }
+        #resultado {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 14px;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        #resultado.aprobado {
+            background: #d5f5e3;
+            border: 1px solid #27ae60;
+            color: #145a32;
+        }
+        #resultado.suspenso {
+            background: #fadbd8;
+            border: 1px solid #c0392b;
+            color: #78281f;
+        }
+        #resultado .nota {
+            font-size: 1.6rem;
+            font-weight: bold;
+            display: block;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+        <a href="07-ejercicios.html">Ejercicios</a>
+        <a href="08-ticket.html">Ticket</a>
+        <a href="09-cuestionario.html" class="activo">Cuestionario</a>
+        <a href="10-validacion.html">Validacion</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 09 - Cuestionario JavaScript</h1>
+    <p>10 preguntas tipo test sobre todo lo visto en la unidad. Selecciona la respuesta correcta y pulsa Corregir.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Instrucciones</h2>
+        <p>
+            Cada pregunta tiene <strong>una sola respuesta correcta</strong>.
+            La nota final es sobre 10. Necesitas un 5 o mas para aprobar.
+            Si no contestas alguna, contara como fallo.
+        </p>
+    </div>
+
+    <div id="contenedor-preguntas"></div>
+
+    <div class="barra-acciones">
+        <button onclick="corregir()">Corregir</button>
+        <button class="gris" onclick="reiniciar()">Reiniciar</button>
+    </div>
+
+    <div id="resultado"></div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    const preguntas = [
+        {
+            enunciado: "Que palabra clave usamos para declarar una constante en JavaScript?",
+            opciones: ["var", "let", "const", "constant"],
+            correcta: 2
+        },
+        {
+            enunciado: "Cual es el resultado de 5 % 2?",
+            opciones: ["2.5", "1", "2", "0"],
+            correcta: 1
+        },
+        {
+            enunciado: "En que ano se creo JavaScript?",
+            opciones: ["1990", "1995", "2000", "2009"],
+            correcta: 1
+        },
+        {
+            enunciado: "Cual es el operador de comparacion estricta (sin conversion de tipos)?",
+            opciones: ["=", "==", "===", "!="],
+            correcta: 2
+        },
+        {
+            enunciado: "Que devuelve Math.floor(4.7)?",
+            opciones: ["5", "4.7", "4", "NaN"],
+            correcta: 2
+        },
+        {
+            enunciado: "Si tenemos let arr = [\"a\", \"b\", \"c\"], que muestra arr[1]?",
+            opciones: ["a", "b", "c", "undefined"],
+            correcta: 1
+        },
+        {
+            enunciado: "Que propiedad nos dice cuantos elementos tiene un array?",
+            opciones: [".size", ".count", ".length", ".total"],
+            correcta: 2
+        },
+        {
+            enunciado: "Que tipo de dato devuelve siempre prompt() por defecto?",
+            opciones: ["Number", "String", "Boolean", "undefined"],
+            correcta: 1
+        },
+        {
+            enunciado: "Que numero devuelve getMonth() cuando estamos en enero?",
+            opciones: ["1", "0", "12", "31"],
+            correcta: 1
+        },
+        {
+            enunciado: "Que operador logico significa Y (AND)?",
+            opciones: ["||", "&&", "!", "%%"],
+            correcta: 1
+        }
+    ];
+
+    function pintarPreguntas() {
+        let cont = document.getElementById("contenedor-preguntas");
+        cont.innerHTML = "";
+
+        for (let i = 0; i < preguntas.length; i++) {
+            let p = preguntas[i];
+
+            let div = document.createElement("div");
+            div.className = "pregunta";
+
+            let titulo = document.createElement("h3");
+            titulo.innerHTML = "<span class='num-pregunta'>Pregunta " + (i + 1) + " de " + preguntas.length + "</span><br>" + p.enunciado;
+            div.appendChild(titulo);
+
+            for (let j = 0; j < p.opciones.length; j++) {
+                let label = document.createElement("label");
+                label.className = "opcion";
+                label.innerHTML = "<input type='radio' name='p" + i + "' value='" + j + "'> " + p.opciones[j];
+                div.appendChild(label);
+            }
+
+            let feedback = document.createElement("div");
+            feedback.className = "feedback";
+            feedback.id = "fb-" + i;
+            div.appendChild(feedback);
+
+            cont.appendChild(div);
+        }
+    }
+
+    function corregir() {
+        let aciertos = 0;
+
+        for (let i = 0; i < preguntas.length; i++) {
+            let seleccion = document.querySelector("input[name='p" + i + "']:checked");
+            let fb = document.getElementById("fb-" + i);
+            let correctaTexto = preguntas[i].opciones[preguntas[i].correcta];
+
+            if (seleccion === null) {
+                fb.textContent = "Sin contestar. La respuesta correcta era: " + correctaTexto;
+                fb.className = "feedback sin";
+                fb.style.display = "block";
+            } else if (Number(seleccion.value) === preguntas[i].correcta) {
+                aciertos++;
+                fb.textContent = "Correcto.";
+                fb.className = "feedback bien";
+                fb.style.display = "block";
+            } else {
+                fb.textContent = "Incorrecto. La respuesta correcta era: " + correctaTexto;
+                fb.className = "feedback mal";
+                fb.style.display = "block";
+            }
+        }
+
+        let nota = (aciertos / preguntas.length) * 10;
+        let res = document.getElementById("resultado");
+
+        let texto = "Has acertado " + aciertos + " de " + preguntas.length;
+        texto += "<span class='nota'>" + nota.toFixed(1) + " / 10</span>";
+
+        if (nota >= 5) {
+            texto += "Aprobado. Bien hecho!";
+            res.className = "aprobado";
+        } else {
+            texto += "Suspenso. Repasa los temas y vuelve a intentarlo.";
+            res.className = "suspenso";
+        }
+
+        res.innerHTML = texto;
+        res.style.display = "block";
+        res.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function reiniciar() {
+        // Desmarcar todas las opciones
+        let radios = document.querySelectorAll("input[type='radio']");
+        for (let i = 0; i < radios.length; i++) {
+            radios[i].checked = false;
+        }
+        // Ocultar feedbacks
+        for (let i = 0; i < preguntas.length; i++) {
+            let fb = document.getElementById("fb-" + i);
+            fb.style.display = "none";
+            fb.textContent = "";
+        }
+        // Ocultar resultado
+        document.getElementById("resultado").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Pintar las preguntas al cargar la pagina
+    pintarPreguntas();
+</script>
+
+</body>
+</html>

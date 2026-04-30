@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validacion de Formularios - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .formulario {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px 24px;
+            border-radius: 4px;
+        }
+        .campo {
+            margin-bottom: 14px;
+        }
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .campo .ayuda {
+            font-weight: normal;
+            color: #888;
+            font-size: 0.78rem;
+            margin-left: 6px;
+        }
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 0.88rem;
+            border: 1px solid #bbb;
+            border-radius: 3px;
+        }
+        .campo input:focus,
+        .campo select:focus {
+            outline: none;
+            border-color: #1a5276;
+        }
+        .campo input.error-input {
+            border-color: #c0392b;
+            background: #fdf2f2;
+        }
+        .campo input.ok-input {
+            border-color: #27ae60;
+        }
+        .error {
+            color: #c0392b;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            min-height: 14px;
+        }
+        .check-terms {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #444;
+        }
+        .check-terms input {
+            width: auto;
+            margin-right: 8px;
+        }
+        .botones-form {
+            margin-top: 18px;
+            text-align: right;
+        }
+        .botones-form button {
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            padding: 9px 22px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-radius: 3px;
+            margin-left: 6px;
+        }
+        .botones-form button.gris {
+            background: #7f8c8d;
+        }
+        #mensaje-exito {
+            background: #d5f5e3;
+            border: 1px solid #27ae60;
+            color: #145a32;
+            padding: 18px;
+            border-radius: 4px;
+            display: none;
+            margin-top: 14px;
+        }
+        #mensaje-exito h3 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        #mensaje-exito ul {
+            margin-left: 20px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+        <a href="07-ejercicios.html">Ejercicios</a>
+        <a href="08-ticket.html">Ticket</a>
+        <a href="09-cuestionario.html">Cuestionario</a>
+        <a href="10-validacion.html" class="activo">Validacion</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 10 - Validacion de Formularios</h1>
+    <p>Formulario tipico de registro con validaciones de cliente: campos requeridos, regex, longitudes y comparacion de contrasenas.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Que es validar un formulario</h2>
+        <p>
+            Validar significa comprobar que los datos que introduce el usuario son correctos antes de mandarlos
+            al servidor. Si no validamos, podriamos guardar correos sin <code>@</code>, contrasenas vacias o DNIs invalidos.
+        </p>
+        <p>Para este ejercicio comprobaremos:</p>
+        <ul>
+            <li><strong>Campos requeridos:</strong> que no esten vacios.</li>
+            <li><strong>Longitud minima:</strong> con <code>.length</code>.</li>
+            <li><strong>Formato:</strong> usando expresiones regulares (regex).</li>
+            <li><strong>Comparaciones:</strong> que las dos contrasenas coincidan.</li>
+            <li><strong>Edad:</strong> que sea mayor de 18.</li>
+            <li><strong>Aceptacion de terminos:</strong> que el checkbox este marcado.</li>
+        </ul>
+        <div class="nota">
+            Una <strong>expresion regular</strong> (regex) es un patron que describe como tiene que ser un texto.
+            Por ejemplo, <code>/^\d{8}[A-Z]$/</code> significa: 8 digitos seguidos de una letra mayuscula.
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Formulario de registro</h2>
+
+        <form class="formulario" id="formulario" onsubmit="return validar(event)" novalidate>
+
+            <div class="campo">
+                <label for="nombre">Nombre completo <span class="ayuda">(minimo 3 caracteres)</span></label>
+                <input type="text" id="nombre" placeholder="Ej: Carlos Munoz">
+                <div class="error" id="err-nombre"></div>
+            </div>
+
+            <div class="campo">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="ejemplo@gmail.com">
+                <div class="error" id="err-email"></div>
+            </div>
+
+            <div class="campo">
+                <label for="dni">DNI <span class="ayuda">(8 numeros + 1 letra)</span></label>
+                <input type="text" id="dni" placeholder="12345678A" maxlength="9">
+                <div class="error" id="err-dni"></div>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Telefono <span class="ayuda">(9 digitos)</span></label>
+                <input type="text" id="telefono" placeholder="666123456" maxlength="9">
+                <div class="error" id="err-telefono"></div>
+            </div>
+
+            <div class="campo">
+                <label for="edad">Edad <span class="ayuda">(mayor de 18)</span></label>
+                <input type="number" id="edad" placeholder="18" min="0">
+                <div class="error" id="err-edad"></div>
+            </div>
+
+            <div class="campo">
+                <label for="password">Contrasena <span class="ayuda">(minimo 6 caracteres, 1 numero)</span></label>
+                <input type="password" id="password">
+                <div class="error" id="err-password"></div>
+            </div>
+
+            <div class="campo">
+                <label for="password2">Repite la contrasena</label>
+                <input type="password" id="password2">
+                <div class="error" id="err-password2"></div>
+            </div>
+
+            <div class="campo">
+                <label class="check-terms">
+                    <input type="checkbox" id="terms">
+                    Acepto los terminos y condiciones.
+                </label>
+                <div class="error" id="err-terms"></div>
+            </div>
+
+            <div class="botones-form">
+                <button type="button" class="gris" onclick="limpiarFormulario()">Limpiar</button>
+                <button type="submit">Registrar</button>
+            </div>
+        </form>
+
+        <div id="mensaje-exito"></div>
+    </div>
+
+    <div class="seccion">
+        <h2>Como funciona el codigo</h2>
+        <p>Cuando se envia el formulario, capturamos el evento, evitamos que la pagina se recargue con <code>preventDefault()</code> y comprobamos cada campo. Si alguno falla, mostramos un mensaje de error debajo y no dejamos enviar.</p>
+        <pre>
+function validar(e) {
+    e.preventDefault();
+    let valido = true;
+
+    let nombre = document.getElementById("nombre").value.trim();
+    if (nombre.length < 3) {
+        mostrarError("nombre", "El nombre es demasiado corto.");
+        valido = false;
+    }
+
+    let email = document.getElementById("email").value.trim();
+    let regexEmail = /^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i;
+    if (!regexEmail.test(email)) {
+        mostrarError("email", "Email no valido.");
+        valido = false;
+    }
+
+    let dni = document.getElementById("dni").value.toUpperCase();
+    if (!/^\d{8}[A-Z]$/.test(dni)) {
+        mostrarError("dni", "Formato de DNI incorrecto.");
+        valido = false;
+    }
+
+    // ... resto de validaciones
+
+    return valido;
+}
+        </pre>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    function mostrarError(id, mensaje) {
+        document.getElementById("err-" + id).textContent = mensaje;
+        document.getElementById(id).classList.remove("ok-input");
+        document.getElementById(id).classList.add("error-input");
+    }
+
+    function marcarOk(id) {
+        document.getElementById("err-" + id).textContent = "";
+        document.getElementById(id).classList.remove("error-input");
+        document.getElementById(id).classList.add("ok-input");
+    }
+
+    function limpiarErrores() {
+        let ids = ["nombre", "email", "dni", "telefono", "edad", "password", "password2", "terms"];
+        for (let i = 0; i < ids.length; i++) {
+            let err = document.getElementById("err-" + ids[i]);
+            if (err) err.textContent = "";
+            let input = document.getElementById(ids[i]);
+            if (input) {
+                input.classList.remove("error-input");
+                input.classList.remove("ok-input");
+            }
+        }
+    }
+
+    function validar(e) {
+        e.preventDefault();
+        limpiarErrores();
+        document.getElementById("mensaje-exito").style.display = "none";
+
+        let valido = true;
+
+        // Nombre
+        let nombre = document.getElementById("nombre").value.trim();
+        if (nombre === "") {
+            mostrarError("nombre", "El nombre es obligatorio.");
+            valido = false;
+        } else if (nombre.length < 3) {
+            mostrarError("nombre", "Tiene que tener al menos 3 caracteres.");
+            valido = false;
+        } else {
+            marcarOk("nombre");
+        }
+
+        // Email
+        let email = document.getElementById("email").value.trim();
+        let regexEmail = /^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i;
+        if (email === "") {
+            mostrarError("email", "El email es obligatorio.");
+            valido = false;
+        } else if (!regexEmail.test(email)) {
+            mostrarError("email", "Formato de email no valido (ej: nombre@dominio.com).");
+            valido = false;
+        } else {
+            marcarOk("email");
+        }
+
+        // DNI
+        let dni = document.getElementById("dni").value.trim().toUpperCase();
+        document.getElementById("dni").value = dni;  // pasarlo a mayusculas en el input
+        if (dni === "") {
+            mostrarError("dni", "El DNI es obligatorio.");
+            valido = false;
+        } else if (!/^\d{8}[A-Z]$/.test(dni)) {
+            mostrarError("dni", "Formato incorrecto (debe ser 8 numeros + 1 letra).");
+            valido = false;
+        } else {
+            marcarOk("dni");
+        }
+
+        // Telefono
+        let telefono = document.getElementById("telefono").value.trim();
+        if (telefono === "") {
+            mostrarError("telefono", "El telefono es obligatorio.");
+            valido = false;
+        } else if (!/^\d{9}$/.test(telefono)) {
+            mostrarError("telefono", "Tienen que ser exactamente 9 digitos.");
+            valido = false;
+        } else {
+            marcarOk("telefono");
+        }
+
+        // Edad
+        let edad = Number(document.getElementById("edad").value);
+        if (isNaN(edad) || document.getElementById("edad").value === "") {
+            mostrarError("edad", "La edad es obligatoria.");
+            valido = false;
+        } else if (edad < 18) {
+            mostrarError("edad", "Tienes que ser mayor de 18.");
+            valido = false;
+        } else if (edad > 120) {
+            mostrarError("edad", "Esa edad no parece real.");
+            valido = false;
+        } else {
+            marcarOk("edad");
+        }
+
+        // Contrasena
+        let password = document.getElementById("password").value;
+        if (password === "") {
+            mostrarError("password", "La contrasena es obligatoria.");
+            valido = false;
+        } else if (password.length < 6) {
+            mostrarError("password", "Minimo 6 caracteres.");
+            valido = false;
+        } else if (!/\d/.test(password)) {
+            mostrarError("password", "Tiene que contener al menos un numero.");
+            valido = false;
+        } else {
+            marcarOk("password");
+        }
+
+        // Repetir contrasena
+        let password2 = document.getElementById("password2").value;
+        if (password2 === "") {
+            mostrarError("password2", "Repite la contrasena.");
+            valido = false;
+        } else if (password !== password2) {
+            mostrarError("password2", "Las contrasenas no coinciden.");
+            valido = false;
+        } else if (password !== "" && password.length >= 6) {
+            marcarOk("password2");
+        }
+
+        // Terminos
+        let terms = document.getElementById("terms").checked;
+        if (!terms) {
+            mostrarError("terms", "Tienes que aceptar los terminos.");
+            valido = false;
+        }
+
+        // Si todo OK, mostrar resumen
+        if (valido) {
+            let resumen = document.getElementById("mensaje-exito");
+            resumen.innerHTML =
+                "<h3>Registro completado correctamente</h3>" +
+                "<p>Estos son los datos enviados:</p>" +
+                "<ul>" +
+                "<li>Nombre: " + nombre + "</li>" +
+                "<li>Email: " + email + "</li>" +
+                "<li>DNI: " + dni + "</li>" +
+                "<li>Telefono: " + telefono + "</li>" +
+                "<li>Edad: " + edad + " anos</li>" +
+                "</ul>";
+            resumen.style.display = "block";
+            resumen.scrollIntoView({ behavior: "smooth" });
+        }
+
+        return false;
+    }
+
+    function limpiarFormulario() {
+        document.getElementById("formulario").reset();
+        limpiarErrores();
+        document.getElementById("mensaje-exito").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de Compra - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .formulario-ticket {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: end;
+            margin-bottom: 14px;
+        }
+        .formulario-ticket label {
+            font-size: 0.8rem;
+            color: #555;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .formulario-ticket input {
+            width: 100%;
+            padding: 7px 8px;
+            font-size: 0.88rem;
+            border: 1px solid #bbb;
+            border-radius: 3px;
+        }
+        .formulario-ticket input:focus {
+            outline: none;
+            border-color: #1a5276;
+        }
+        .formulario-ticket button {
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            border-radius: 3px;
+            height: 33px;
+        }
+        .tabla-ticket {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        .tabla-ticket th {
+            background-color: #1a5276;
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: normal;
+        }
+        .tabla-ticket td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+        .tabla-ticket tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+        .tabla-ticket .col-numero {
+            text-align: right;
+        }
+        .btn-borrar {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 3px 9px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            border-radius: 3px;
+        }
+        .btn-borrar:hover {
+            background: #922b21;
+        }
+        .resumen-ticket {
+            margin-top: 14px;
+            padding: 14px;
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+        }
+        .resumen-ticket .linea {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #555;
+            padding: 3px 0;
+        }
+        .resumen-ticket .linea.total {
+            border-top: 1px solid #ccc;
+            margin-top: 6px;
+            padding-top: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1a5276;
+        }
+        .vacio {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+        .acciones {
+            margin-top: 12px;
+            text-align: right;
+        }
+        .acciones button {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 0.83rem;
+            border-radius: 3px;
+        }
+        .acciones button:hover {
+            background: #5d6d6e;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+        <a href="07-ejercicios.html">Ejercicios</a>
+        <a href="08-ticket.html" class="activo">Ticket</a>
+        <a href="09-cuestionario.html">Cuestionario</a>
+        <a href="10-validacion.html">Validacion</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 08 - Ticket de Compra (Manejo del DOM)</h1>
+    <p>Aplicacion para anadir productos a un ticket, calcular subtotal, IVA y total. Aqui ya tocamos el DOM.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="seccion">
+        <h2>Que es el DOM</h2>
+        <p>
+            El DOM (Document Object Model) es la representacion en memoria del HTML como un arbol de objetos.
+            JavaScript puede leer y modificar esos objetos para cambiar la pagina sin recargarla.
+            Para acceder a los elementos usamos sobre todo <code>document.getElementById("id")</code>.
+        </p>
+        <p>Lo que vamos a usar en este ejercicio:</p>
+        <ul>
+            <li><code>document.getElementById("id")</code> - obtiene un elemento por su id.</li>
+            <li><code>elemento.value</code> - lee o escribe el valor de un input.</li>
+            <li><code>elemento.textContent</code> - cambia el texto que se muestra.</li>
+            <li><code>elemento.innerHTML</code> - mete codigo HTML dentro de un elemento.</li>
+            <li><code>document.createElement("tr")</code> - crea un nuevo elemento.</li>
+            <li><code>padre.appendChild(hijo)</code> - mete el hijo dentro del padre.</li>
+        </ul>
+    </div>
+
+    <div class="seccion">
+        <h2>Anadir productos al ticket</h2>
+        <p>Rellena los datos y pulsa <strong>Anadir</strong>. Cada producto se mete en un array y se redibuja la tabla con los totales.</p>
+
+        <div class="formulario-ticket">
+            <div>
+                <label for="nombre">Producto</label>
+                <input type="text" id="nombre" placeholder="Ej: Pan">
+            </div>
+            <div>
+                <label for="precio">Precio (€)</label>
+                <input type="number" id="precio" step="0.01" min="0" placeholder="1.20">
+            </div>
+            <div>
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+            <button onclick="anadirProducto()">Anadir</button>
+        </div>
+
+        <table class="tabla-ticket">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th class="col-numero">Precio</th>
+                    <th class="col-numero">Cant.</th>
+                    <th class="col-numero">Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <tr><td colspan="5" class="vacio">No hay productos en el ticket.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="resumen-ticket">
+            <div class="linea"><span>Base imponible</span> <span id="base">0.00 €</span></div>
+            <div class="linea"><span>IVA (21%)</span> <span id="iva">0.00 €</span></div>
+            <div class="linea total"><span>TOTAL</span> <span id="total">0.00 €</span></div>
+        </div>
+
+        <div class="acciones">
+            <button onclick="vaciarTicket()">Vaciar ticket</button>
+            <button onclick="imprimirTicket()">Imprimir</button>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Como funciona el codigo</h2>
+        <p>Guardamos los productos en un array. Cada vez que se anade o se borra uno, se vuelve a pintar toda la tabla y se recalculan los totales.</p>
+        <pre>
+let productos = [];
+
+function anadirProducto() {
+    let nombre   = document.getElementById("nombre").value.trim();
+    let precio   = Number(document.getElementById("precio").value);
+    let cantidad = Number(document.getElementById("cantidad").value);
+
+    // Validaciones basicas
+    if (nombre === "" || isNaN(precio) || precio <= 0 || cantidad < 1) {
+        alert("Revisa los datos.");
+        return;
+    }
+
+    productos.push({ nombre: nombre, precio: precio, cantidad: cantidad });
+    pintarTicket();
+}
+
+function pintarTicket() {
+    let cuerpo = document.getElementById("cuerpoTabla");
+    cuerpo.innerHTML = "";  // limpiamos lo anterior
+
+    let base = 0;
+    for (let i = 0; i < productos.length; i++) {
+        let p = productos[i];
+        let subtotal = p.precio * p.cantidad;
+        base += subtotal;
+
+        let fila = document.createElement("tr");
+        fila.innerHTML =
+            "&lt;td&gt;" + p.nombre + "&lt;/td&gt;" +
+            "&lt;td&gt;" + p.precio.toFixed(2) + " €&lt;/td&gt;" +
+            "&lt;td&gt;" + p.cantidad + "&lt;/td&gt;" +
+            "&lt;td&gt;" + subtotal.toFixed(2) + " €&lt;/td&gt;" +
+            "&lt;td&gt;&lt;button onclick='borrar(" + i + ")'&gt;X&lt;/button&gt;&lt;/td&gt;";
+        cuerpo.appendChild(fila);
+    }
+
+    let iva   = base * 0.21;
+    let total = base + iva;
+
+    document.getElementById("base").textContent  = base.toFixed(2)  + " €";
+    document.getElementById("iva").textContent   = iva.toFixed(2)   + " €";
+    document.getElementById("total").textContent = total.toFixed(2) + " €";
+}
+
+function borrar(indice) {
+    productos.splice(indice, 1);
+    pintarTicket();
+}
+        </pre>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    let productos = [];
+
+    function anadirProducto() {
+        let nombre   = document.getElementById("nombre").value.trim();
+        let precio   = Number(document.getElementById("precio").value);
+        let cantidad = Number(document.getElementById("cantidad").value);
+
+        if (nombre === "") {
+            alert("Pon el nombre del producto.");
+            return;
+        }
+        if (isNaN(precio) || precio <= 0) {
+            alert("El precio tiene que ser mayor que 0.");
+            return;
+        }
+        if (isNaN(cantidad) || cantidad < 1) {
+            alert("La cantidad tiene que ser al menos 1.");
+            return;
+        }
+
+        productos.push({ nombre: nombre, precio: precio, cantidad: cantidad });
+        pintarTicket();
+
+        // Limpiar inputs y volver al primero
+        document.getElementById("nombre").value = "";
+        document.getElementById("precio").value = "";
+        document.getElementById("cantidad").value = "1";
+        document.getElementById("nombre").focus();
+    }
+
+    function borrar(indice) {
+        productos.splice(indice, 1);
+        pintarTicket();
+    }
+
+    function vaciarTicket() {
+        if (productos.length === 0) return;
+        let confirmar = confirm("Seguro que quieres vaciar el ticket?");
+        if (confirmar) {
+            productos = [];
+            pintarTicket();
+        }
+    }
+
+    function imprimirTicket() {
+        if (productos.length === 0) {
+            alert("No hay productos para imprimir.");
+            return;
+        }
+        window.print();
+    }
+
+    function pintarTicket() {
+        let cuerpo = document.getElementById("cuerpoTabla");
+        cuerpo.innerHTML = "";
+
+        if (productos.length === 0) {
+            cuerpo.innerHTML = '<tr><td colspan="5" class="vacio">No hay productos en el ticket.</td></tr>';
+            document.getElementById("base").textContent  = "0.00 €";
+            document.getElementById("iva").textContent   = "0.00 €";
+            document.getElementById("total").textContent = "0.00 €";
+            return;
+        }
+
+        let base = 0;
+
+        for (let i = 0; i < productos.length; i++) {
+            let p = productos[i];
+            let subtotal = p.precio * p.cantidad;
+            base += subtotal;
+
+            let fila = document.createElement("tr");
+
+            let tdNombre   = document.createElement("td");
+            tdNombre.textContent = p.nombre;
+
+            let tdPrecio   = document.createElement("td");
+            tdPrecio.className = "col-numero";
+            tdPrecio.textContent = p.precio.toFixed(2) + " €";
+
+            let tdCantidad = document.createElement("td");
+            tdCantidad.className = "col-numero";
+            tdCantidad.textContent = p.cantidad;
+
+            let tdSubtotal = document.createElement("td");
+            tdSubtotal.className = "col-numero";
+            tdSubtotal.textContent = subtotal.toFixed(2) + " €";
+
+            let tdBoton = document.createElement("td");
+            let btn = document.createElement("button");
+            btn.textContent = "X";
+            btn.className = "btn-borrar";
+            btn.onclick = function () { borrar(i); };
+            tdBoton.appendChild(btn);
+
+            fila.appendChild(tdNombre);
+            fila.appendChild(tdPrecio);
+            fila.appendChild(tdCantidad);
+            fila.appendChild(tdSubtotal);
+            fila.appendChild(tdBoton);
+
+            cuerpo.appendChild(fila);
+        }
+
+        let iva   = base * 0.21;
+        let total = base + iva;
+
+        document.getElementById("base").textContent  = base.toFixed(2)  + " €";
+        document.getElementById("iva").textContent   = iva.toFixed(2)   + " €";
+        document.getElementById("total").textContent = total.toFixed(2) + " €";
+    }
+
+    // Permitir anadir con la tecla Enter
+    document.addEventListener("DOMContentLoaded", function () {
+        let inputs = ["nombre", "precio", "cantidad"];
+        for (let i = 0; i < inputs.length; i++) {
+            document.getElementById(inputs[i]).addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    anadirProducto();
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios - UD4 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .categoria {
+            color: white;
+            background: #1a5276;
+            padding: 10px 14px;
+            font-size: 1rem;
+            margin: 26px 0 14px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .categoria:first-child {
+            margin-top: 0;
+        }
+        .seccion h2 .num {
+            color: #999;
+            font-size: 0.78rem;
+            font-weight: normal;
+            margin-right: 6px;
+            display: inline-block;
+            min-width: 30px;
+        }
+        .indice {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+        .indice h2 {
+            font-size: 0.95rem;
+            color: #1a5276;
+            margin-bottom: 8px;
+        }
+        .indice ol {
+            margin-left: 20px;
+            color: #444;
+            line-height: 1.6;
+        }
+        .indice a {
+            color: #1a5276;
+            text-decoration: none;
+        }
+        .indice a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="titulo-web">UD4 - JavaScript</a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="01-variables.html">Variables</a>
+        <a href="02-condicionales.html">Condicionales</a>
+        <a href="03-bucles.html">Bucles</a>
+        <a href="04-arrays.html">Arrays</a>
+        <a href="05-operadores.html">Operadores</a>
+        <a href="06-librerias.html">Librerias</a>
+        <a href="07-ejercicios.html" class="activo">Ejercicios</a>
+        <a href="08-ticket.html">Ticket</a>
+        <a href="09-cuestionario.html">Cuestionario</a>
+        <a href="10-validacion.html">Validacion</a>
+    </nav>
+</header>
+
+<div class="cabecera-pagina">
+    <h1>Tema 07 - Ejercicios Practicos</h1>
+    <p>Coleccion de ejercicios para practicar todo lo visto en la unidad. Cada uno tiene su enunciado, codigo y boton para probarlo.</p>
+</div>
+
+<div class="contenido">
+
+    <div class="indice">
+        <h2>Indice</h2>
+        <ol>
+            <li><a href="#ej1">Lanzamiento de dados</a> - Math</li>
+            <li><a href="#ej2">Validador de correos</a> - String</li>
+            <li><a href="#ej3">Dia de la semana</a> - Date</li>
+            <li><a href="#ej4">Validador de rango</a> - if con &amp;&amp;</li>
+            <li><a href="#ej5">Buscador en array</a> - bucle for</li>
+            <li><a href="#ej6">Acumulador</a> - bucle while</li>
+            <li><a href="#ej7">Inversor de strings</a> - bucle inverso</li>
+            <li><a href="#ej8">Filtrado de pares</a> - operador modulo</li>
+            <li><a href="#ej9">Login con intentos</a> - while + condicional</li>
+            <li><a href="#ej10">Generador de patrones</a> - bucle for</li>
+            <li><a href="#ej11">Maximo de una lista</a> - array + bucle</li>
+            <li><a href="#ej12">Contador de letras</a> - string + bucle</li>
+            <li><a href="#ej13">Lista de la compra</a> - extra</li>
+            <li><a href="#ej14">Adivina el numero</a> - extra</li>
+            <li><a href="#ej15">Generador de contrasena</a> - extra</li>
+        </ol>
+    </div>
+
+    <!-- ============ LIBRERIA ============ -->
+    <div class="categoria">Ejercicios de Libreria (Math, String, Date)</div>
+
+    <div class="seccion" id="ej1">
+        <h2><span class="num">01</span>Lanzamiento de dados</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Simula el lanzamiento de dos dados de 6 caras y muestra el resultado de cada uno y la suma total. Hay que usar <code>Math.random()</code> y <code>Math.floor()</code>.
+        </div>
+        <pre>
+function lanzarDados() {
+    let dado1 = Math.floor(Math.random() * 6) + 1;
+    let dado2 = Math.floor(Math.random() * 6) + 1;
+    let total = dado1 + dado2;
+    alert("Dado 1: " + dado1 + " | Dado 2: " + dado2 + " | Suma: " + total);
+}
+        </pre>
+        <div class="demo">
+            <p>Lanza los dos dados:</p>
+            <button onclick="ej1()">Tirar</button>
+            <div class="resultado" id="res-1"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej2">
+        <h2><span class="num">02</span>Validador de correos</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide un email al usuario y comprueba si contiene el caracter <code>@</code>. Hay que usar el metodo <code>.includes()</code> de los strings.
+        </div>
+        <pre>
+let email = prompt("Introduce un email:");
+
+if (email.includes("@")) {
+    alert("Email valido.");
+} else {
+    alert("Falta la @.");
+}
+        </pre>
+        <div class="demo">
+            <p>Introduce un email para validar:</p>
+            <button onclick="ej2()">Validar</button>
+            <div class="resultado" id="res-2"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej3">
+        <h2><span class="num">03</span>Dia de la semana</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Investiga el metodo <code>.getDay()</code> del objeto <code>Date</code> y comprueba si hoy es fin de semana. Sabado es 6 y domingo es 0.
+        </div>
+        <pre>
+let hoy = new Date();
+let dia = hoy.getDay();  // 0 = domingo, 6 = sabado
+
+if (dia === 0 || dia === 6) {
+    alert("Es fin de semana!");
+} else {
+    alert("Dia laborable.");
+}
+        </pre>
+        <div class="demo">
+            <p>Comprueba si hoy es fin de semana:</p>
+            <button onclick="ej3()">Comprobar</button>
+            <div class="resultado" id="res-3"></div>
+        </div>
+    </div>
+
+    <!-- ============ LOGICA ============ -->
+    <div class="categoria">Ejercicios de Logica Pura</div>
+
+    <div class="seccion" id="ej4">
+        <h2><span class="num">04</span>Validador de rango</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide un numero al usuario y di si esta entre 10 y 20 (ambos incluidos), usando una sola condicion con el operador <code>&amp;&amp;</code>.
+        </div>
+        <pre>
+let n = Number(prompt("Introduce un numero:"));
+
+if (n >= 10 && n <= 20) {
+    alert(n + " esta dentro del rango.");
+} else {
+    alert(n + " esta fuera del rango.");
+}
+        </pre>
+        <div class="demo">
+            <p>Comprueba si tu numero esta en el rango 10-20:</p>
+            <button onclick="ej4()">Comprobar</button>
+            <div class="resultado" id="res-4"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej5">
+        <h2><span class="num">05</span>Buscador en array</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Crea un array con 5 nombres. Pide un nombre al usuario y, recorriendo el array con un bucle <code>for</code>, di si ese nombre esta en la lista o no.
+        </div>
+        <pre>
+let nombres = ["Carlos", "Maria", "Pedro", "Lucia", "Javier"];
+let buscado = prompt("Que nombre buscas?");
+let encontrado = false;
+
+for (let i = 0; i < nombres.length; i++) {
+    if (nombres[i] === buscado) {
+        encontrado = true;
+    }
+}
+
+if (encontrado) {
+    alert(buscado + " si esta en la lista.");
+} else {
+    alert(buscado + " no esta en la lista.");
+}
+        </pre>
+        <div class="demo">
+            <p>Lista: Carlos, Maria, Pedro, Lucia, Javier.</p>
+            <button onclick="ej5()">Buscar</button>
+            <div class="resultado" id="res-5"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej6">
+        <h2><span class="num">06</span>Acumulador</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide numeros al usuario hasta que introduzca un 0. Al terminar, muestra la suma total de todos los numeros introducidos. Se usa un bucle <code>while</code>.
+        </div>
+        <pre>
+let suma = 0;
+let n = Number(prompt("Numero (0 para terminar):"));
+
+while (n !== 0) {
+    suma = suma + n;
+    n = Number(prompt("Otro numero (0 para terminar):"));
+}
+
+alert("La suma total es: " + suma);
+        </pre>
+        <div class="demo">
+            <p>Suma numeros hasta que metas 0:</p>
+            <button onclick="ej6()">Empezar</button>
+            <div class="resultado" id="res-6"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej7">
+        <h2><span class="num">07</span>Inversor de strings</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide una palabra al usuario y, con un bucle <code>for</code>, mostrarla letra por letra al reves (del final al principio).
+        </div>
+        <pre>
+let palabra = prompt("Escribe una palabra:");
+let inverso = "";
+
+for (let i = palabra.length - 1; i >= 0; i--) {
+    inverso = inverso + palabra[i];
+}
+
+alert(palabra + " al reves es: " + inverso);
+        </pre>
+        <div class="demo">
+            <p>Invierte una palabra:</p>
+            <button onclick="ej7()">Invertir</button>
+            <div class="resultado" id="res-7"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej8">
+        <h2><span class="num">08</span>Filtrado de pares</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Crea un array con los numeros del 1 al 10. Recorrelo y muestra solo los que sean pares. Se usa el operador modulo <code>%</code>.
+        </div>
+        <pre>
+let numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let pares = "";
+
+for (let i = 0; i < numeros.length; i++) {
+    if (numeros[i] % 2 === 0) {
+        pares = pares + numeros[i] + " ";
+    }
+}
+
+alert("Numeros pares: " + pares);
+        </pre>
+        <div class="demo">
+            <p>Filtra los numeros pares del 1 al 10:</p>
+            <button onclick="ej8()">Filtrar</button>
+            <div class="resultado" id="res-8"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej9">
+        <h2><span class="num">09</span>Login con intentos</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Crea un sistema que pida una clave. El usuario tiene 3 intentos. Si falla los 3, el programa se bloquea. La clave correcta es <code>admin1234</code>.
+        </div>
+        <pre>
+const clave = "admin1234";
+let intentos = 3;
+let acertado = false;
+
+while (intentos > 0 && acertado === false) {
+    let entrada = prompt("Clave (te quedan " + intentos + " intentos):");
+    if (entrada === clave) {
+        acertado = true;
+    } else {
+        intentos--;
+    }
+}
+
+if (acertado) {
+    alert("Acceso concedido.");
+} else {
+    alert("Cuenta bloqueada.");
+}
+        </pre>
+        <div class="demo">
+            <p>La clave es <code>admin1234</code> (3 intentos):</p>
+            <button onclick="ej9()">Iniciar sesion</button>
+            <div class="resultado" id="res-9"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej10">
+        <h2><span class="num">10</span>Generador de patrones</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide un numero y dibuja en consola una linea con esa cantidad de asteriscos. Por ejemplo, si el usuario introduce 4, mostrar <code>****</code>.
+        </div>
+        <pre>
+let n = Number(prompt("Cuantos asteriscos?"));
+let linea = "";
+
+for (let i = 0; i < n; i++) {
+    linea = linea + "*";
+}
+
+console.log(linea);
+        </pre>
+        <div class="demo">
+            <p>Dibuja una linea de asteriscos (tambien sale en consola F12):</p>
+            <button onclick="ej10()">Dibujar</button>
+            <div class="resultado" id="res-10"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej11">
+        <h2><span class="num">11</span>Maximo de una lista</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide al usuario que introduzca 5 numeros. Guardalos en un array y luego encuentra el mayor de todos.
+        </div>
+        <pre>
+let lista = [];
+
+for (let i = 0; i < 5; i++) {
+    let n = Number(prompt("Numero " + (i + 1) + " de 5:"));
+    lista.push(n);
+}
+
+let max = lista[0];
+for (let i = 1; i < lista.length; i++) {
+    if (lista[i] > max) {
+        max = lista[i];
+    }
+}
+
+alert("Lista: " + lista.join(", ") + " | Mayor: " + max);
+        </pre>
+        <div class="demo">
+            <p>Pide 5 numeros y devuelve el mayor:</p>
+            <button onclick="ej11()">Empezar</button>
+            <div class="resultado" id="res-11"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej12">
+        <h2><span class="num">12</span>Contador de letras 'a'</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide una frase al usuario y cuenta cuantas letras "a" contiene. Hay que tener cuidado con las mayusculas (usar <code>.toLowerCase()</code>).
+        </div>
+        <pre>
+let frase = prompt("Escribe una frase:");
+let texto = frase.toLowerCase();
+let total = 0;
+
+for (let i = 0; i < texto.length; i++) {
+    if (texto[i] === "a") {
+        total++;
+    }
+}
+
+alert("La frase contiene " + total + " letras 'a'.");
+        </pre>
+        <div class="demo">
+            <p>Cuenta las 'a' de una frase:</p>
+            <button onclick="ej12()">Contar</button>
+            <div class="resultado" id="res-12"></div>
+        </div>
+    </div>
+
+    <!-- ============ EXTRA ============ -->
+    <div class="categoria">Ejercicios Extra</div>
+
+    <div class="seccion" id="ej13">
+        <h2><span class="num">13</span>Lista de la compra</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Crea una pequena aplicacion que guarde una lista de la compra. El usuario puede anadir productos (con <code>.push()</code>), quitar el ultimo (con <code>.pop()</code>) o vaciar la lista. Despues muestra el contenido.
+        </div>
+        <pre>
+let lista = [];
+
+function anadir() {
+    let item = prompt("Que producto?");
+    lista.push(item);
+}
+
+function quitar() {
+    lista.pop();  // quita el ultimo
+}
+
+function mostrar() {
+    let texto = "Tienes " + lista.length + " productos:\n";
+    for (let i = 0; i < lista.length; i++) {
+        texto += " - " + lista[i] + "\n";
+    }
+    alert(texto);
+}
+        </pre>
+        <div class="demo">
+            <p>Gestiona tu lista de la compra:</p>
+            <button onclick="ej13Anadir()">Anadir producto</button>
+            <button onclick="ej13Quitar()">Quitar ultimo</button>
+            <button onclick="ej13Vaciar()">Vaciar lista</button>
+            <div class="resultado" id="res-13" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej14">
+        <h2><span class="num">14</span>Adivina el numero</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> El programa elige un numero secreto entre 1 y 100. El usuario tiene que adivinarlo. En cada intento se le dice si su numero es mayor o menor que el secreto.
+        </div>
+        <pre>
+let secreto = Math.floor(Math.random() * 100) + 1;
+let intentos = 0;
+let acertado = false;
+
+while (acertado === false) {
+    let intento = Number(prompt("Adivina el numero (1-100):"));
+    intentos++;
+    if (intento === secreto) {
+        acertado = true;
+    } else if (intento < secreto) {
+        alert("Mas alto.");
+    } else {
+        alert("Mas bajo.");
+    }
+}
+
+alert("Acertaste! El numero era " + secreto + " (en " + intentos + " intentos).");
+        </pre>
+        <div class="demo">
+            <p>Cada vez que pulses, sigue intentandolo. El numero cambia cuando aciertas:</p>
+            <button onclick="ej14()">Probar</button>
+            <button onclick="ej14Reset()">Reiniciar</button>
+            <div class="resultado" id="res-14"></div>
+        </div>
+    </div>
+
+    <div class="seccion" id="ej15">
+        <h2><span class="num">15</span>Generador de contrasena aleatoria</h2>
+        <div class="nota">
+            <strong>Enunciado:</strong> Pide al usuario una longitud y genera una contrasena aleatoria con esa longitud usando letras (mayusculas y minusculas) y numeros. Se usa <code>Math.random()</code> y un string con todos los caracteres permitidos.
+        </div>
+        <pre>
+let longitud = Number(prompt("Cuantos caracteres? (minimo 4):"));
+let caracteres = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+let pass = "";
+
+for (let i = 0; i < longitud; i++) {
+    let pos = Math.floor(Math.random() * caracteres.length);
+    pass = pass + caracteres[pos];
+}
+
+alert("Tu contrasena: " + pass);
+        </pre>
+        <div class="demo">
+            <p>Genera una contrasena segura:</p>
+            <button onclick="ej15()">Generar</button>
+            <div class="resultado" id="res-15"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>UD4 - JavaScript | DAM | IES Juan Bosco</footer>
+
+<script>
+    // ============ FUNCIONES AUXILIARES ============
+    function pintar(id, texto) {
+        let res = document.getElementById(id);
+        res.textContent = texto;
+        res.style.display = "block";
+    }
+
+    // ============ 1. Dados ============
+    function ej1() {
+        let d1 = Math.floor(Math.random() * 6) + 1;
+        let d2 = Math.floor(Math.random() * 6) + 1;
+        pintar("res-1", "Dado 1: " + d1 + "  |  Dado 2: " + d2 + "  |  Suma: " + (d1 + d2));
+    }
+
+    // ============ 2. Validador de email ============
+    function ej2() {
+        let email = prompt("Introduce un email:");
+        if (email === null) return;
+        if (email.includes("@")) {
+            pintar("res-2", "\"" + email + "\" contiene la @, parece valido.");
+        } else {
+            pintar("res-2", "\"" + email + "\" no es valido, le falta la @.");
+        }
+    }
+
+    // ============ 3. Fin de semana ============
+    function ej3() {
+        let nombres = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"];
+        let hoy = new Date();
+        let dia = hoy.getDay();
+        let texto = "Hoy es " + nombres[dia] + ". ";
+        if (dia === 0 || dia === 6) {
+            texto += "Es fin de semana!";
+        } else {
+            texto += "Dia laborable.";
+        }
+        pintar("res-3", texto);
+    }
+
+    // ============ 4. Validador de rango ============
+    function ej4() {
+        let n = Number(prompt("Introduce un numero:"));
+        if (isNaN(n)) {
+            pintar("res-4", "Eso no es un numero valido.");
+            return;
+        }
+        if (n >= 10 && n <= 20) {
+            pintar("res-4", n + " si esta dentro del rango (10-20).");
+        } else {
+            pintar("res-4", n + " esta fuera del rango (10-20).");
+        }
+    }
+
+    // ============ 5. Buscador en array ============
+    function ej5() {
+        let nombres = ["Carlos", "Maria", "Pedro", "Lucia", "Javier"];
+        let buscado = prompt("Que nombre buscas?");
+        if (buscado === null) return;
+        let encontrado = false;
+        for (let i = 0; i < nombres.length; i++) {
+            if (nombres[i] === buscado) {
+                encontrado = true;
+            }
+        }
+        if (encontrado) {
+            pintar("res-5", "\"" + buscado + "\" SI esta en la lista.");
+        } else {
+            pintar("res-5", "\"" + buscado + "\" NO esta en la lista.");
+        }
+    }
+
+    // ============ 6. Acumulador ============
+    function ej6() {
+        let suma = 0;
+        let n = Number(prompt("Numero (0 para terminar):"));
+        while (n !== 0) {
+            if (!isNaN(n)) {
+                suma = suma + n;
+            }
+            n = Number(prompt("Otro numero (0 para terminar):"));
+        }
+        pintar("res-6", "La suma total es: " + suma);
+    }
+
+    // ============ 7. Inversor ============
+    function ej7() {
+        let palabra = prompt("Escribe una palabra:");
+        if (palabra === null || palabra === "") return;
+        let inverso = "";
+        for (let i = palabra.length - 1; i >= 0; i--) {
+            inverso = inverso + palabra[i];
+        }
+        pintar("res-7", palabra + "  ->  " + inverso);
+    }
+
+    // ============ 8. Filtrado de pares ============
+    function ej8() {
+        let numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        let pares = "";
+        for (let i = 0; i < numeros.length; i++) {
+            if (numeros[i] % 2 === 0) {
+                pares = pares + numeros[i] + " ";
+            }
+        }
+        pintar("res-8", "Pares del 1 al 10: " + pares.trim());
+    }
+
+    // ============ 9. Login ============
+    function ej9() {
+        const clave = "admin1234";
+        let intentos = 3;
+        let acertado = false;
+        while (intentos > 0 && acertado === false) {
+            let entrada = prompt("Clave (te quedan " + intentos + " intentos):");
+            if (entrada === null) {
+                pintar("res-9", "Login cancelado.");
+                return;
+            }
+            if (entrada === clave) {
+                acertado = true;
+            } else {
+                intentos--;
+            }
+        }
+        if (acertado) {
+            pintar("res-9", "Acceso concedido. Bienvenido!");
+        } else {
+            pintar("res-9", "Cuenta bloqueada por demasiados intentos fallidos.");
+        }
+    }
+
+    // ============ 10. Patron de asteriscos ============
+    function ej10() {
+        let n = Number(prompt("Cuantos asteriscos?"));
+        if (isNaN(n) || n < 1) {
+            pintar("res-10", "Numero no valido.");
+            return;
+        }
+        let linea = "";
+        for (let i = 0; i < n; i++) {
+            linea = linea + "*";
+        }
+        console.log(linea);
+        pintar("res-10", linea);
+    }
+
+    // ============ 11. Maximo ============
+    function ej11() {
+        let lista = [];
+        for (let i = 0; i < 5; i++) {
+            let n = Number(prompt("Numero " + (i + 1) + " de 5:"));
+            if (isNaN(n)) {
+                alert("No es un numero, repite este.");
+                i--;
+                continue;
+            }
+            lista.push(n);
+        }
+        let max = lista[0];
+        for (let i = 1; i < lista.length; i++) {
+            if (lista[i] > max) {
+                max = lista[i];
+            }
+        }
+        pintar("res-11", "Lista: " + lista.join(", ") + "   Mayor: " + max);
+    }
+
+    // ============ 12. Contador de 'a' ============
+    function ej12() {
+        let frase = prompt("Escribe una frase:");
+        if (frase === null) return;
+        let texto = frase.toLowerCase();
+        let total = 0;
+        for (let i = 0; i < texto.length; i++) {
+            if (texto[i] === "a") {
+                total++;
+            }
+        }
+        pintar("res-12", "La frase \"" + frase + "\" contiene " + total + " letras 'a'.");
+    }
+
+    // ============ 13. Lista de la compra ============
+    let listaCompra = [];
+
+    function ej13Anadir() {
+        let item = prompt("Que producto quieres anadir?");
+        if (item === null) return;
+        item = item.trim();
+        if (item === "") {
+            alert("Escribe algo.");
+            return;
+        }
+        listaCompra.push(item);
+        ej13Pintar();
+    }
+
+    function ej13Quitar() {
+        if (listaCompra.length === 0) {
+            alert("La lista ya esta vacia.");
+            return;
+        }
+        let quitado = listaCompra.pop();
+        alert("Quitado: " + quitado);
+        ej13Pintar();
+    }
+
+    function ej13Vaciar() {
+        listaCompra = [];
+        ej13Pintar();
+    }
+
+    function ej13Pintar() {
+        if (listaCompra.length === 0) {
+            pintar("res-13", "(la lista esta vacia)");
+            return;
+        }
+        let texto = "Lista (" + listaCompra.length + " producto/s):\n";
+        for (let i = 0; i < listaCompra.length; i++) {
+            texto += "  " + (i + 1) + ". " + listaCompra[i] + "\n";
+        }
+        pintar("res-13", texto);
+    }
+
+    // ============ 14. Adivina el numero ============
+    let secreto = Math.floor(Math.random() * 100) + 1;
+    let intentosAdivinar = 0;
+
+    function ej14() {
+        let intento = Number(prompt("Adivina el numero (1-100):"));
+        if (isNaN(intento)) {
+            pintar("res-14", "Eso no es un numero.");
+            return;
+        }
+        intentosAdivinar++;
+        if (intento === secreto) {
+            pintar("res-14", "ACERTASTE! El numero era " + secreto + ". Lo lograste en " + intentosAdivinar + " intentos. Pulsa Reiniciar para otra ronda.");
+        } else if (intento < secreto) {
+            pintar("res-14", "Mas alto.  (intento " + intentosAdivinar + ")");
+        } else {
+            pintar("res-14", "Mas bajo.  (intento " + intentosAdivinar + ")");
+        }
+    }
+
+    function ej14Reset() {
+        secreto = Math.floor(Math.random() * 100) + 1;
+        intentosAdivinar = 0;
+        pintar("res-14", "Nuevo numero secreto generado. A jugar!");
+    }
+
+    // ============ 15. Generador de contrasena ============
+    function ej15() {
+        let longitud = Number(prompt("Cuantos caracteres? (minimo 4):"));
+        if (isNaN(longitud) || longitud < 4) {
+            pintar("res-15", "Tienes que poner un numero >= 4.");
+            return;
+        }
+        let caracteres = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let pass = "";
+        for (let i = 0; i < longitud; i++) {
+            let pos = Math.floor(Math.random() * caracteres.length);
+            pass = pass + caracteres[pos];
+        }
+        pintar("res-15", "Contrasena generada: " + pass);
+    }
+</script>
+
+</body>
+</html>
